@@ -1,0 +1,495 @@
+%%
+%% This is file `xxllp.sty'
+%%
+\NeedsTeXFormat{LaTeX2e}% LaTeX 2.09 can't be used (nor non-LaTeX)
+[1994/12/01]% LaTeX date must December 1994 or later
+\ProvidesPackage{xxllp}[2023/12/28 v0.993]
+%% 2021/11/02 zmiana \ps@LLPrrobezissnA, \ps@LLProbezissnA, LLPrrpoA, LLPrpoA
+%% 2021/10/01 Wstawione makre dotycz¹ce DOI i ORCID
+%% 2021/09/27 zmiana praw autorskich; dodano: \ps@LLPrrobezissnA, \ps@LLProbezissnA, LLPrrpoA, LLPrpoA
+%% 2018/09/19 dodane "in Toru\'{n}"
+%%% w wersji 0.96 dodano \ps@LLPrpo, \ps@LLPrrpo, \ps@LLPrrpow i \ps@LLPbrpo,
+%%% w kórych jest teraz `Published online'
+%%%% w \ps@LLPrrobezissn zast¹piono `;' przez kropkê
+%%% w wersji 0.95 poprawiono rózne b³êdy (w tym w \LaLPdrukdoi)
+%% oraz dodano \LLPdrukdoi  (bez "a").
+%% Mianowicie,  obok innego b³êdu, w \LaLPdrukdoi by³ inny uk³ad nawiasów klamrowych,
+%%co mog³o daæ (by³ taki przypadek) jeden wiesz mniej na pierwszej stronie ni¿
+%% przy u¿yciu \LaLPonline
+%%% Teraz rok publikacji w doi jest wsawiany zgodnie z \thepubyear, a nie zgodnie z #2
+%%% UWAGA Identyczne zmiany zrobiono w innych komendach typu \LaLP(co),
+%%% lecz bez tego dla Versity, czyli \LaLPvDOI.
+%%% Zatem trzeba sprawdzaæ czy licznik `pubyear' jest zgodny z rokiem nadania doi.
+%%% Licznik `pubyear' jest usawiony automatycznie na rok biierz¹cy.
+%%% Zmiena go siê np. poprzez:  \setcounter{pubyear}{2013}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% w wersji 0.91 poprawiono b³¹d w stopce LLProbezisssn
+%% w wersji 0.90
+%% Przerobiono komendê: \LaLPonline dodaj¹c komenê: \pubonline ustalon¹ na \today
+% Wstawiono wszystko to, co by³o w nxxllpfoot.sty z wersji 1.3
+%% w wersji 0.76
+%% Dodano komendê maj¹c¹ jeden parametr: \LaLPonline
+% 1: dwucyfrowy numer pracy w roku (od 2013), w którym by³a opublikowana online
+%% (czyli: 01, ..., 09, 10, ...).
+%
+%%%%
+%% w wersji 0.75
+%% Dodano komendê maj¹c¹ piêæ parametów: \LaLPvDOI (z DOI Versity)
+% 1: vol; 2: rok; 3: nr pocz¹tkowej strony; 4: nr koñcowej strony;
+% 5: dwucyfrowy numer pracy w roku zwi¹zanym z tomem, w którym praca by³a
+%%% wydrukowana (czyli: 01, ..., 09, 10, ...)
+%%%%
+%% w wersji 0.74
+%% Dodano komendê maj¹c¹ trzy parametry: \LaLPdrukdoi (dla wydruku)
+% 1. vol; 2. rok; 3. dwucyfrowy numer pracy w roku zwi¹zanym z tomem,
+%% w którym praca by³a wydrukowana, a od 2013, w roku którym praca by³a
+%% opublikowana online (czyli: 01, ..., 09, 10, ...)
+%%%%
+%% w wersji 0.7
+%% Dodano komendê maj¹c¹ trzy parametry: \LaLPdoi
+% 1. vol; 2. rok; 3. dwucyfrowy numer pracy w roku zwi¹zanym z tomem,
+%% w którym praca by³a wydrukowana, a od 2013, w roku którym praca by³a
+%% opublikowana online  (czyli: 01, ..., 09, 10, ...)
+%%%%
+%% Dodano komendê maj¹c¹ piêæ parametów: \LaLPpkdoi
+% 1: vol; 2: rok; 3: nr pocz¹tkowej strony; 4: nr koñcowej strony;
+% 5: dwucyfrowy numer pracy w roku zwi¹zanym z tomem,
+%% w którym praca by³a wydrukowana, a od 2013, w roku którym praca by³a
+%% opublikowana online   (czyli: 01, ..., 09, 10, ...)
+%%%%
+%% To doda³o nowy wiersz w "logo", dlatego dodano
+%% \newlength{\nadautordoi}
+%%% \setlength{\nadautordoi}{22mm}
+%%
+%% dodano komendê \newcommand\LLPdoi[2] do odwo³añ w LLP
+%% 1. rok, 2. dwucyfrowy numer pracy w danym roku (czyli 01, ..., 09, 10, ...)
+%%%%%%%%%%%%%%%%%
+%% w wersji 0.6 dodano cztery komendy maj¹ce po dwa parametry:
+%% \AuthorAdress , \AuthorEmail , \secoundAuthorAdress i \secoundAuthorEmail
+%%
+%% 2023/05/17 v0.991 dodane \def\ps@LLPbrobezissnA
+%% 2023/12/13 v0.992 dodane \def\ps@LLPbrpoA
+%% 2023/12/28 v0.993 dodane \def\ps@LLPbrpoAwww
+%%%%%%%%%%%%%%%% SPECIAL %%%%%%%%%%%%%%%%%%%%%%%%%
+\special{papersize=\the\paperwidth,\the\paperheight}
+%%%%%%%%%%%%%%%%%%%%% POCZ¥TEK danych do STOPKI
+%%%%%%%%%%%%%%%
+\newcounter{pubyear}
+\setcounter{pubyear}{\number\year} % poprzednio by³o {2013} %
+%%%%%%%%%% dzien
+\newcounter{dzien}
+\newcounter{rdzien}
+%%\setcounter{dzien}{15}
+%%%%%% ROK
+\newcounter{rok}
+\setcounter{rok}{\number\year}
+\newcounter{rrok}
+\setcounter{rrok}{\number\year}
+%%%%%%%%%%%%%%%%%%%%% KONIEC danych do STOPKI
+%%%%%%%%%%%%%== g³ówka===
+\newlength{\nadautor}
+\setlength{\nadautor}{26mm}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\LaLP#1#2{\vbox{\offinterlineskip\fontsize{7}{9.5pt}\selectfont%
+\hbox{{\bfseries L}ogic and {\bfseries L}ogical {\bfseries P}hilosophy}%
+\vskip2pt\hbox{Volume\ #1\ (#2),\ {\pageref{p}}--{\pageref{k}}}}%
+\vspace{\nadautor}}
+%%%%%%%%%%%%%%%%%%%%%%%%
+\newlength{\nadautordoi}
+\setlength{\nadautordoi}{22mm} %
+%%%%%%%%%%%% NOWE v0.99%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\LLPdruk#1#2{\vbox{\offinterlineskip\fontsize{7}{9.5pt}\selectfont%
+\hbox{{\bfseries L}ogic and {\bfseries L}ogical {\bfseries P}hilosophy}%
+\vskip2pt\hbox{Volume\ #1\ (#2), {\pageref{p}}--{\pageref{k}}}}%
+\vspace{\nadautordoi}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% NOWE %%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\LLPdrukdoi#1#2#3{\vbox{\offinterlineskip\fontsize{7}{9.5pt}\selectfont%
+\hbox{{\bfseries L}ogic and {\bfseries L}ogical {\bfseries P}hilosophy}%
+\vskip2pt\hbox{Volume\ #1\ (#2), {\pageref{p}}--{\pageref{k}}}
+\vskip2pt\hbox{DOI: 10.12775/LLP.\thepubyear.0#3}}%
+\vspace{\nadautordoi}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\LaLPdrukdoi#1#2#3{\vbox{\offinterlineskip\fontsize{7}{9.5pt}\selectfont%
+\hbox{{\bfseries L}ogic and {\bfseries L}ogical {\bfseries P}hilosophy}%
+\vskip2pt\hbox{Volume\ #1\ (#2), {\pageref{p}}--{\pageref{k}}}
+\vskip2pt\hbox{DOI: 10.12775/LLP.\thepubyear.0#3}%
+\vspace{\nadautordoi}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\pubonline}{\today}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\LLPfo#1{\vbox{\offinterlineskip\fontsize{7}{9.5pt}\selectfont%
+\hbox{{\bfseries L}ogic and {\bfseries L}ogical {\bfseries P}hilosophy}%
+\vskip2pt\hbox{Online First Articles (\thepubyear)}%
+\vskip2pt%
+\hbox{{\href{http://dx.doi.org/10.12775/LLP.\thepubyear.0#1}{DOI: 10.12775/LLP.\thepubyear.0#1}}}}
+\vspace{\nadautordoi}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\LaLPonline#1{\vbox{\offinterlineskip\fontsize{7}{9.5pt}\selectfont%
+\hbox{{\bfseries L}ogic and {\bfseries L}ogical {\bfseries P}hilosophy (\thepubyear)}%
+\vskip2pt\hbox{{\href{http://dx.doi.org/10.12775/LLP.\thepubyear.0#1}{DOI: 10.12775/LLP.\thepubyear.0#1}}}
+\vskip2pt\hbox{Published online: \pubonline}
+}%
+\vspace{\nadautordoi}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand\LLPdoi[2]{\href{http://dx.doi.org/10.12775/LLP.#1.0#2}{DOI: 10.12775/LLP.{#1}.0{#2}}}
+\newcommand\ddoi[2]{\texttt{DOI: #2}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\LaLPdoi#1#2#3{\vbox{\offinterlineskip\fontsize{7}{9.5pt}\selectfont%
+\hbox{{\bfseries L}ogic and {\bfseries L}ogical {\bfseries P}hilosophy}%
+\vskip2pt\hbox{Volume\ #1\ (#2), {\pageref{p}}--{\pageref{k}}}
+\vskip2pt\hbox{{\href{http://dx.doi.org/10.12775/LLP.\thepubyear.0#3}{DOI: 10.12775/LLP.\thepubyear.0#3}}}}%
+\vspace{\nadautordoi}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%% v0.99 %%%%%%%%
+%\def\LLPp#1#2#3#4#5{\vbox{\offinterlineskip\fontsize{7}{9.5pt}\selectfont%
+%\hbox{{\bfseries L}ogic and {\bfseries L}ogical {\bfseries P}hilosophy}%
+%\vskip2pt\hbox{Volume\ #1\ (#2), {{#3}}--{#4}}}
+%\vspace{\nadautordoi}}
+%%%%%%%%%%%%%%%%%%%
+\def\LaLPpkdoi#1#2#3#4#5{\vbox{\offinterlineskip\fontsize{7}{9.5pt}\selectfont%
+\hbox{{\bfseries L}ogic and {\bfseries L}ogical {\bfseries P}hilosophy}%
+\vskip2pt\hbox{Volume\ #1\ (#2), {{#3}}--{#4}}
+\vskip2pt\hbox{{\href{http://dx.doi.org/10.12775/LLP.\thepubyear.0#5}{DOI: 10.12775/LLP.\thepubyear.0#5}}}}%
+\vspace{\nadautordoi}}
+%%%%%%%%%%%%%%%%%%%
+\def\LaLPvDOI#1#2#3#4#5{\vbox{\offinterlineskip\fontsize{7}{9.5pt}\selectfont%
+\hbox{{\bfseries L}ogic and {\bfseries L}ogical {\bfseries P}hilosophy}%
+\vskip2pt\hbox{Volume\ #1\ (#2), {{#3}}--{#4}}
+\vskip2pt\hbox{DOI:10.2478/llc-#2-00#5}}%
+\vspace{\nadautordoi}}
+%%%%%%%%%%%%%%%%%%%%% v1.0
+%%%%%%%%%%%%% Dodatkowe KOMENDY (z plaina)
+\newcommand\textindent[1]{\indent\llap{#1\enspace}\ignorespaces}
+\newcommand\hang{\hangindent\parindent}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand\Abstract[1]{%
+\begin{quotation}\abstractsize
+\noindent{\bseries Abstract.}\quad #1
+\end{quotation}
+}
+
+\newcommand\Keywords[1]{%
+\begin{quote}\abstractsize
+\noindent{\bseries Keywords}: #1
+\end{quote}
+}
+
+\newcommand\MSC[1]{%
+\begin{quote}\abstractsize
+\noindent\textit{MSC}: #1
+\end{quote}
+}
+
+\newcommand\MaSubC[1]{%
+\begin{quote}\abstractsize
+\noindent\textit{Mathematics Subject Classification}: #1
+\end{quote}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand\sn{\vspace{1.7mm}
+\noindent\hangindent=15pt\hangafter1}
+%%%%%%%%%%%%%%%% pauzy %%%%%%%%%%%%%%%
+\def\pldywiz{\kern0sp\discretionary{-}{-}{-}\penalty10000\hskip0sp\relax}
+\def\dywiz{\kern0sp\discretionary{-}{}{-}\penalty10000\hskip0sp\relax}
+\newcommand*\pauza{\unskip\kern.2em\textemdash\hskip.2em\ignorespaces}
+\newcommand*\ppauza{\unskip\kern.2em\textendash\hskip.2em\ignorespaces}
+\newcommand*\tcpauza{{\fontencoding{TS1}\selectfont%
+   \unskip\kern.2em\textthreequartersemdash\hskip.2em\ignorespaces}}
+\newcommand*\tpauza{{\fontencoding{TS1}\selectfont%
+   \unskip\kern.2emtwelveu\hskip.2em\ignorespaces}}
+   %%%% rodzaj pauzy trochê mniejszy od  3/4
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand\n{\noindent}
+\newcommand\ts{\thinspace}
+\newcommand\ms{\medskip}
+\newcommand\msn{\medskip\noindent}
+\newcommand\bs{\bigskip}
+\newcommand\bsn{\bigskip\noindent}
+\newcommand\mssn{\medskip\smallskip\noindent}
+\newcommand\mss{\medskip\smallskip}
+\newcommand\vsp{\medskip\smallskip}
+\newcommand\ssn{\smallskip\noindent}
+\newcommand\ssq{\smallskip\noindent\hspace*{30pt}}
+%%%%%%%%% Adres Autora %%%%%%%%%%%%%%%%%========
+\newlength{\przedadres}
+\newlength{\przeddrugiadres}
+\newlength{\szeradres}
+\newlength{\szerdrugiadres}
+\setlength{\przedadres}{24pt}
+\setlength{\przeddrugiadres}{12pt}
+\setlength{\szeradres}{10cm}
+\setlength{\szerdrugiadres}{10cm}
+\newcommand\AuthorAdressEmail[3]{{\vspace{\przedadres}\abstractsize
+\noindent \parbox[t]{\szeradres}{{\scshape #1}\\ #2\\ \texttt{#3}}\par}}
+\newcommand\AuthorEmail[2]{{\vspace{\przedadres}\abstractsize
+\noindent \parbox[t]{\szeradres}{{\scshape #1}\\ \texttt{#2}}\par}}
+\newcommand\AuthorAdress[2]{{\vspace{\przedadres}\abstractsize
+\noindent \parbox[t]{\szeradres}{{\scshape #1}\\ \texttt{#2}}\par}}
+\newcommand\secoundAuthorAdressEmail[3]{{\vspace{\przeddrugiadres}\abstractsize
+\noindent \parbox[t]{\szerdrugiadres}{{\scshape #1}\\ #2\\ \texttt{#3}}\par}}
+\newcommand\secoundAuthorEmail[2]{{\vspace{\przeddrugiadres}\abstractsize
+\noindent \parbox[t]{\szerdrugiadres}{{\scshape #1}\\ \texttt{#2}}\par}}
+\newcommand\secoundAuthorAdress[2]{{\vspace{\przeddrugiadres}\abstractsize
+\noindent \parbox[t]{\szerdrugiadres}{{\scshape #1}\\ \texttt{#2}}\par}}
+%%%%%%%%%%%%%%==================================
+\def\quotedfrom #1{{\unskip\nobreak\hfil\penalty50
+ \hskip2em\hbox{}\nobreak\hfil #1\parfillskip=0pt
+ \finalhyphendemerits=0 \par}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% WSADZONE: nxxllpfoot 2013/08/30 v1.3
+%%%%%%%%%%%%%%%%%%
+%% w ver. 1.2  zmieniono
+%% \setcounter{pubyear}{\number\year} % poprzednio by³o {2013} %
+%% dodano trzy komendy \ps@LLPro, \ps@LLPrro i \ps@LLPbro (z dodana literka "o" do poprzednich komend)
+%% S¹ tu dwa ISSN print i online
+%% w ver. 1.2 usuniêto "(Toruñ)" z "Copyright" , aby zostawiæ miejsce na ISSN online
+%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%
+%% w ver. 1.11 zmieniono postaæ "Copyright"
+%% w ver. 1.12 zmieniono postaæ "Copyright"; wzorowne na NDJFL
+%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%
+%% w ver. 1.11 zmieniono postaæ "Copyright"
+%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%
+%% w ver. 1.1 dodano ISSN
+%%%%%%%%%%%%%%%%%% FOOT for LLP from vol. 20
+\setlength{\footskip}{11mm}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrn{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\footnotesize
+%\fontsize{8}{10pt}\selectfont
+\parbox{117mm}{%\fontsize{8}{10pt}\selectfont
+\footnotesize Logic and Logical Philosophy,
+volume~\thepubvol\ (\thepubyear), {\pageref{p}}--{\pageref{k}}\\
+\emph{Received} \mies\ \thedzien, \therok\hfill}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrrn{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent%\fontsize{8}{10pt}\selectfont
+\footnotesize\parbox{117mm}{%
+%\fontsize{8}{10pt}\selectfont
+\footnotesize Logic and Logical Philosophy,
+vol.~\thepubvol\ (\thepubyear), {\pageref{p}}--{\pageref{k}}\\
+\emph{Received} \mies\ \thedzien, \therok;
+\emph{Revised} \rmies\ \therdzien, \therrok\hfill}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPr{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\footnotesize \emph{Received} %
+\mies\ \thedzien, \therok\\ {\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} %
+\thepubyear\ by Nicolaus Copernicus University in Toru\'{n}\hfill  ISSN: 1425-3305}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrr{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\footnotesize \emph{Received} %
+\mies\ \thedzien, \therok;  \emph{Revised} \rmies\ \therdzien, \therrok\\  %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright}  \thepubyear\ by %
+Nicolaus Copernicus University in Toru\'{n}\hfill  ISSN: 1425-3305}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPro{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\footnotesize \emph{Received} \mies\ %
+\thedzien, \therok\\ {\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} %
+\thepubyear\ by Nicolaus Copernicus University in Toru\'{n}\hfill  ISSN: 1425-3305 (print) %
+\ts /\ts xxx-yyy (online)}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLProbezissnA{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\footnotesize \textit{Received} \mies\ %
+\thedzien, \therok\\ {\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} %
+The Author(s), \thepubyear. Published by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLProbezissn{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\footnotesize \emph{Received} \mies\ %
+\thedzien, \therok\\ {\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} %
+\thepubyear\ by Nicolaus Copernicus University in Toru\'{n}\hfill ~~}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%v0.96%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrpoA{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\fontsize{8}{10pt}\selectfont%
+\textit{Received} \mies\ \thedzien, \therok.\ %
+\textit{Published online} \pubonline\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} The %
+Author(s), \thepubyear. Published by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrpo{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\fontsize{8}{10pt}\selectfont%
+\emph{Received} \mies\ \thedzien, \therok.\ \emph{Published online} \pubonline\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} \thepubyear\ %
+by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrro{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent{\footnotesize \emph{Received} \mies\ \thedzien, %
+\therok; \emph{Revised} \rmies\ \therdzien, \therrok\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright}  \thepubyear\ by Nicolaus %
+Copernicus University in Toru\'{n}\hfill  ISSN: 1425-3305 (print)\ts /\ts xxx-yyy (online)}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrrobezissnA{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\footnotesize \textit{Received} %
+\mies\ \thedzien, \therok.\ \textit{Accepted} \rmies\ \therdzien, \therrok\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} The %
+Author(s), \thepubyear. Published by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrrobezissn{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\footnotesize \emph{Received} %
+\mies\ \thedzien, \therok.\ \emph{Accepted} \rmies\ \therdzien, \therrok\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} %
+ \thepubyear\ by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrrpoA{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\fontsize{8}{10pt}\selectfont%
+\textit{Received} \mies\ \thedzien, \therok.\ \textit{Accepted} \rmies\ \therdzien, \therrok.\ %
+\textit{Published online} \pubonline\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} The %
+Author(s), \thepubyear. Published by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrrpoAw{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\fontsize{7.9}{10pt}\selectfont%
+\textit{Received} \mies\ \thedzien, \therok.\ \textit{Accepted} \rmies\ \therdzien, \therrok.\ %
+\textit{Published online} \pubonline\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} The %
+Author(s), \thepubyear. Published by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrrpoAww{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\fontsize{7.8}{10pt}\selectfont%
+\textit{Received} \mies\ \thedzien, \therok.\ \textit{Accepted} \rmies\ \therdzien, \therrok.\ %
+\textit{Published online} \pubonline\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} The %
+Author(s), \thepubyear. Published by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrrpoAwww{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\fontsize{7.75}{10pt}\selectfont%
+\textit{Received} \mies\ \thedzien, \therok.\ \textit{Accepted} \rmies\ \therdzien, \therrok.\ %
+\textit{Published online} \pubonline\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} The %
+Author(s), \thepubyear. Published by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%v0.96%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrrpo{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\fontsize{8}{10pt}\selectfont%
+\emph{Received} \mies\ \thedzien, \therok.\ \emph{Revised} \rmies\ \therdzien, \therrok.\ %
+\emph{Published online} \pubonline\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright}  %
+\thepubyear\ by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%v0.96%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPrrpow{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\fontsize{7.8}{10pt}\selectfont%
+\emph{Received} \mies\ \thedzien, \therok.\ \emph{Revised} \rmies\ \therdzien, \therrok.\ %
+\emph{Published online} \pubonline\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright}  %
+\thepubyear\ by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPbro{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont%
+\textcopyright} \thepubyear\ by Nicolaus Copernicus University  in Toru\'{n}\hfill ISSN: %
+1425-3305 print\ts /\ts 1111-9999 online}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPbr{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent{\fontsize{7}{9pt}%
+\selectfont{\fontencoding{TS1}\selectfont\textcopyright}\thepubyear\ by Nicolaus Copernicus %
+University in Toru\'{n}\hfill ISSN: 1425-3305}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPbrobezissn{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{{\fontsize{7}{9pt}\selectfont%
+{\fontencoding{TS1}\selectfont\textcopyright} \thepubyear\ by Nicolaus Copernicus %
+University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPbrobezissnA{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{{\fontsize{7}{9pt}\selectfont%
+{\fontencoding{TS1}\selectfont\textcopyright} %
+The Author(s), \thepubyear. Published by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPbrpo{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\fontsize{8}{10pt}\selectfont%
+\emph{Published online} \pubonline\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} %
+\thepubyear\ by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%
+\def\ps@LLPbrpoA{\let\@mkboth\@gobbletwo
+\def\@oddhead{}\def\@oddfoot{\noindent\parbox{117mm}{\fontsize{8}{10pt}\selectfont%
+\emph{Published online} \pubonline\\ %
+{\fontsize{7}{9pt}\selectfont{\fontencoding{TS1}\selectfont\textcopyright} %
+The Author(s), \thepubyear. Published by Nicolaus Copernicus University in Toru\'{n}}}}%
+\def\@evenhead{}\def\@evenfoot{}\def\chaptermark##1{}\def\sectionmark##1{}%
+\def\subsectionmark##1{}}
+%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%% DOI %%%%%%%%%%%%%%%
+\newcommand\DOItwo[2]{DOI: \burlalt{#1#2}{#2}}
+\newcommand\DOIone[1]{DOI: \burlalt{https://doi.org/#1}{#1}}
+\newcommand\DOItwop[2]{DOI: \href{#1#2}{#2}}
+\newcommand\DOIonep[1]{DOI: \href{https://doi.org/#1}{#1}}
+\newcommand\DOIoneu[1]{DOI: \url{#1}}
+\newcommand\DOIoneurl[1]{DOI: \url{#1}}
+\newcommand\bu[2]{\relax \url{#2}}
+\newcommand\DOItwou[2]{DOI: \bu{#1#2}{#2}}
+\newcommand\DOItwourl[2]{DOI: \bu{#1#2}{#2}}
+%%%%%% ORCID %%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand\IDp[1]{\href{https://orcid.org/#1}{\pdfimageresolution=300%
+\pdfximage width 3mm {orcid.jpg}\pdfrefximage\pdflastximage}}
+\newcommand\IDpd{\pdfimageresolution=300\pdfximage width 3mm%
+{orcid.jpg}\pdfrefximage\pdflastximage}
+%%
+\usepackage{epsf}
+\newcommand\IDe[1]{\href{https://orcid.org/#1}{\raisebox{-0mm}{\epsfxsize=3mm%
+\epsffile{orcid.eps}}}}
+\newcommand\IDed{\raisebox{-0mm}{\epsfxsize=3mm\epsffile{orcid.eps}}}
+\newcommand\IDedn[1]{\relax\raisebox{-0mm}{\epsfxsize=3mm\epsffile{orcid.eps}}}
+%%%%%%%%%%%%%%%%%
+\endinput
+%%% End of `xxllp.sty

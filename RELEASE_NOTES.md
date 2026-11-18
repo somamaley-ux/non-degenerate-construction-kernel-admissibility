@@ -1,3 +1,13 @@
+# v0.3.3 · Kernel necessity, conservation and finite authorization
+
+Companion to the v51.4 publication manuscript, 18 November 2026.
+
+The main argument occupies the first 16 pages. Theorem 5.1 assembles the necessity and fixed-domain exhaustion results. Appendix B gives the strengthened finite-authorization argument. The other appendices retain the original incidence semantics, complete outcomes and proof checking, quotient and descent proofs, support, symmetry and the scope of mechanization.
+
+Four Lean modules establish derivation soundness, the first supported target judgment and its context, the no-entry result, the sharp limit on sound readers of reduced records, and the acquisition and replay example. The repository includes the [publication PDF](papers/Non_Degenerate_Construction_Kernel_Admissibility_v51_4.pdf), [editable LaTeX](papers/source/), [theorem correspondence](KERNEL_PAPER_FORMALIZATION_STATUS.md) and [verification record](validation/RELEASE_VERIFICATION.md). Previous PDFs and release assets retain their original version identities.
+
+---
+
 # v0.3.2 — Incidence, functional necessity, and exact realization
 
 Companion to the v51.2 reference edition of *Non-Degenerate Construction and the Kernel of Admissibility*.

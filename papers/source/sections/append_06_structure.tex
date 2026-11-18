@@ -1,0 +1,375 @@
+\section{Quotients, symmetry and support}
+\label{struct:section}
+
+What can a construction do with a presentation once its standing and original use are fixed? First consider the tests it can run, the operations it can apply, and the presentations it can compare. Then specialize to an interface with full permutation symmetry and to a finite record of required dependencies. The quotient in the first argument preserves declared observations. The symmetry and support arguments depend on additional structure specified where it enters.
+
+\subsection{The complete observation quotient}
+
+For each sort $s$, write $X_s^+$ for the standing presentations. Fix the domain, targets, typed operation graphs, and observations of the construction. These observations may identify a target or occurrence, test a licensed use or a report, or inspect the result of a licensed operation. Each observation keeps its original codomain. The graph of each operation fixes the correctly typed inputs on which its application conditions hold.
+
+\begin{definition}[Complete contextual profile]
+\label{struct:profile}
+A typed experiment on $X_s^+$ is a finite expression with one input position
+of sort $s$, formed from the fixed partial operations, arbitrary standing
+values used as fixed parameters, and a final fixed observation. Every
+standing value of the appropriate sort is available as such a parameter;
+no restricted list of named constants is assumed. Include definedness tests for
+such expressions. Undefined evaluation is recorded by a separate symbol
+$\bot$, distinct from every ordinary observation value. Close the experiment
+family under insertion into further finite typed contexts. Write
+\[
+ x\approx_s y
+ \quad\Longleftrightarrow\quad
+ e(x)=e(y)\ \text{for every experiment $e$ on sort $s$}.
+\]
+The complete contextual profile is the family of these observation values.
+Put $Q_s=X_s^+/{\approx_s}$, and let $q_s:X_s^+\to Q_s$ be the quotient map.
+\end{definition}
+
+Since $\approx_s$ compares every experiment, a proposed shorter tuple of invariants must pass two tests. Equal tuples must give equal contextual profiles, and equal profiles must give equal tuples. When a target label or standing bit is an observation, profile agreement includes agreement on that coordinate. To use it as the whole invariant one must also establish the converse. Section~\ref{conserv:section} proves profile agreement when two presentations of the same bearer independently warrant their answers at all the same complete questions. A computed equality of profiles establishes agreement on the specified experiments. Identifying their bearer still calls for the original identity evidence.
+
+\begin{lemma}[Congruence, including definedness]
+\label{struct:congruence}
+Let
+\[
+ \omega:X_{s_1}^+\times\cdots\times X_{s_n}^+
+             \rightharpoonup X_t^+
+\]
+be a fixed standing-preserving partial operation of finite arity. If
+$x_i\approx_{s_i}y_i$ for every $i$, then
+\[
+ \boldsymbol{x}\in\operatorname{dom}(\omega)
+ \quad\Longleftrightarrow\quad
+ \boldsymbol{y}\in\operatorname{dom}(\omega).
+\]
+When these conditions hold,
+$\omega(\boldsymbol{x})\approx_t\omega(\boldsymbol{y})$.
+Fixed observed relations are likewise constant under replacement of each
+argument by an equivalent presentation.
+\end{lemma}
+\begin{proof}
+Replace the arguments one at a time. With the other arguments fixed, the
+question whether $\omega$ is defined is a typed experiment in the remaining
+position. Equivalence preserves its answer. To compare defined results,
+choose any experiment on the output sort and compose it with this
+application of $\omega$. Context closure makes the composite an experiment
+on the replaced input, so its values agree, including any undefined value.
+Agreement for every output experiment is precisely output equivalence.
+Finite repetition proves the tuple statement. For a relation, its observed
+truth value with the other arguments fixed is itself an experiment; the
+same argument applies.
+\end{proof}
+
+\begin{theorem}[Semantic quotient and its universal property]
+\label{struct:quotient-universal}
+Every fixed operation in Lemma~\ref{struct:congruence} has a unique induced
+partial operation
+\[
+ \overline\omega:Q_{s_1}\times\cdots\times Q_{s_n}
+                 \rightharpoonup Q_t
+\]
+whose domain is the image of $\operatorname{dom}(\omega)$ and whose value at
+a licensed tuple is $q_t(\omega(\boldsymbol{x}))$.
+For every map $F:X_s^+\to Y$ constant on $\approx_s$-classes, there is a
+unique map $\overline F:Q_s\to Y$ such that $F=\overline F\circ q_s$.
+Any other surjective classification with exactly these fibers is uniquely
+isomorphic to $Q_s$ through its classification map.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{struct:congruence} makes domain membership independent of the
+chosen representatives and gives equal output classes for all representatives.
+It therefore defines the induced partial operation. Surjectivity of the input
+quotients proves uniqueness. For the factorization, set
+$\overline F([x])=F(x)$; class constancy proves well-definedness, and
+surjectivity proves uniqueness. If $p:X_s^+\to E$ is surjective with
+$p(x)=p(y)$ exactly when $x\approx_s y$, the induced map $[x]\mapsto p(x)$
+is injective by the fiber condition and surjective by surjectivity of $p$.
+It is the unique bijection commuting with the two classification maps.
+\end{proof}
+
+The classification maps determine the isomorphism, whatever the number of classes. A status sort has a binary quotient only when its represented polarities distinguish exactly the same classes as its original observations.
+
+\subsection{Application domains and the full interior}
+
+Let $\Omega_D$ be the fixed set of typed standing-preserving operations,
+including identity on each standing sort. Write
+$P_D=\coprod_s X_s^+$, retaining the sort tags. Define
+\[
+ \mathcal A_D=\coprod_{\omega\in\Omega_D}\operatorname{dom}(\omega),
+ \qquad
+ \operatorname{ev}_D(\omega,\boldsymbol{x})=\omega(\boldsymbol{x}).
+\]
+An element of $\mathcal A_D$ records an operation together with a correctly
+typed tuple satisfying its fixed application conditions.
+
+\begin{theorem}[Total evaluation of licensed applications]
+\label{struct:application-totality}
+The evaluator $\operatorname{ev}_D:\mathcal A_D\to P_D$ is total.
+Its domain is the unique largest application domain using exactly the
+fixed operation graphs. Every standing presentation occurs in its identity
+application. For composable unary operations,
+\[
+ \operatorname{dom}(g\circ f)
+ =\{x\in\operatorname{dom}(f):f(x)\in\operatorname{dom}(g)\}.
+\]
+An extension preserving an old operation graph cannot give that operation
+a value at an old undefined input.
+\end{theorem}
+\begin{proof}
+Membership in $\mathcal A_D$ supplies the domain condition under which the
+recorded partial function has exactly one value. Every application using
+these graphs therefore belongs to $\mathcal A_D$, and its value is already
+determined. This proves totality on that domain and maximality. Identity
+has every point of its own sort in its domain. The composition formula
+follows by first evaluating $f$ and then checking the domain of $g$.
+Giving an old undefined application a value would add a pair to its old
+graph, contradicting graph preservation.
+\end{proof}
+
+Identity is available on each standing sort by assumption. Any further application, including self-application or a proposed binary combination, must belong to its operation's graph. The quotient operations inherit the same restriction on their represented inputs. The next question is which presentations a chosen set of starting values can generate.
+
+\begin{theorem}[Full interior and generated closure]
+\label{struct:interior-closure}
+The full admissible interior is uniquely $P_D$: a subset of the typed
+presentation universe is full precisely when it contains all and only the
+standing presentations. It is nonempty precisely when a standing presentation
+exists. For finite-arity operations in $\Omega_D$, every seed set
+$B\subseteq P_D$ has a unique least closed extension
+$\operatorname{Cl}_D(B)\subseteq P_D$. The full interior is the unique
+greatest closed admissible set, and $\operatorname{Cl}_D(P_D)=P_D$.
+\end{theorem}
+\begin{proof}
+Soundness and exhaustiveness of a full interior give equality with $P_D$
+pointwise; $P_D$ itself meets both requirements. This also proves the
+nonemptiness assertion. For closure, let $B_0=B$ and form $B_{k+1}$ by
+adjoining every licensed output whose inputs lie in $B_k$. Include the
+values of licensed nullary operations. Standing preservation gives
+$B_k\subseteq P_D$ by induction. Put $B_\infty=\bigcup_{k<\omega}B_k$.
+Any finite tuple from $B_\infty$ lies in one $B_k$, so its licensed output
+lies in $B_{k+1}$. Thus $B_\infty$ is closed. Induction shows that every
+closed set containing $B$ contains each $B_k$, proving leastness and
+uniqueness. Standing preservation makes $P_D$ closed, and every admissible
+set is contained in it. Hence it is greatest and equals its own closure.
+\end{proof}
+
+For example, with identities as the only operations, the closure of a seed is the seed itself. The full interior includes every standing presentation, and it is inhabited only when the domain supplies one.
+
+\subsection{Semantic comparison and executable paths}
+
+\begin{proposition}[Maximal comparison and generator completeness]
+\label{struct:comparison-paths}
+There is a canonical thin groupoid with objects $X_s^+$ and one comparison
+arrow $x\to y$ exactly when $x\approx_s y$. Its orbits are the semantic
+classes. It contains every thin comparison groupoid on the same objects
+whose arrows preserve all fixed observations. If $\Gamma$ is a specified
+family of primitive redescription steps preserving those observations,
+its generated undirected components lie within the semantic classes.
+They equal those classes exactly when every equivalent pair is joined by
+a finite zigzag of $\Gamma$-steps.
+\end{proposition}
+\begin{proof}
+Reflexivity, symmetry, and transitivity of $\approx_s$ give identities,
+inverses, and composition. Uniqueness of an arrow at fixed endpoints gives
+the groupoid laws. Its arrow criterion gives its orbits and maximality.
+Every primitive step and its reversal preserve equivalence, as does every
+finite composite; this proves component inclusion. Equality of components
+with classes is equivalent, by definition of a generated component, to the
+stated zigzag condition.
+\end{proof}
+
+Even if two presentations have identical profiles, a proposed primitive language may contain no path between them. If it does contain a zigzag, reversing an edge is legitimate for semantic comparison. Executing the reversed step requires an instruction in that direction, or a directed path implementing it. A step changing a fixed observation fails as a redescription of the original. Its result may still be a standing presentation of a different object.
+
+\subsection{The exact AMetric symmetry consequence}
+
+Consider proposals before any target, ranking, or compatibility relation distinguishes them. In an equality-only interface, every permutation of the proposals is an admissible relabeling. The term \emph{AMetric} below refers to the absence of an intrinsic ranking or grading at this stage. A fixed target or a specified compatibility relation can reduce the symmetry. The full permutation action is a hypothesis of this interface.
+
+\begin{definition}[Equality-only proposal interface]
+\label{struct:equality-interface}
+Let $P$ be a nonempty set with the full permutation group acting on it.
+A scalar observation $f:P^n\to Z$ has a fixed codomain, on which the group
+acts trivially. It is invariant if
+$f(\pi x_1,\ldots,\pi x_n)=f(x_1,\ldots,x_n)$ for every permutation $\pi$.
+For a tuple $x$, let $\operatorname{Eq}(x)$ be the partition of
+$\{1,\ldots,n\}$ given by $i\sim j$ precisely when $x_i=x_j$.
+\end{definition}
+
+\begin{theorem}[Finite-arity equality-pattern normal form]
+\label{struct:equality-pattern}
+For every finite $n$, the orbits of $P^n$ under simultaneous permutation
+are exactly its realized equality partitions. Every invariant scalar
+observation factors uniquely through $\operatorname{Eq}$. Conversely,
+every function on the realized equality partitions defines an invariant
+observation. When $P$ is finite, a partition is realized exactly when it
+has at most $|P|$ blocks.
+\end{theorem}
+\begin{proof}
+Permutations preserve equality and inequality, so an orbit has a fixed
+partition. Conversely, suppose two tuples have the same partition.
+The assignment $x_i\mapsto y_i$ is a well-defined bijection between their
+finite sets of entries, say $A$ and $B$. On $U=A\cup B$, the still-unassigned
+domain $U\setminus A$ and range $U\setminus B$ have equal finite size.
+Choose a bijection between them, completing the assignment to a permutation
+of $U$, and extend by the identity outside $U$. This permutation sends the
+first tuple to the second. Equality partitions therefore classify the
+orbits, including the empty tuple when $n=0$. An invariant observation is
+constant on each orbit, which supplies its unique factorization.
+The converse follows from preservation of equality. Finally, realizing a
+partition requires and suffices to assign a distinct element to each block.
+\end{proof}
+
+\begin{corollary}[No individuation from unstructured symmetry]
+\label{struct:ametric}
+Every invariant unary grade, score, or truth-valued classification on $P$
+is constant. If $|P|\geq2$, there is no invariant strict total order and
+no input-independent selection of an element fixed by every permutation.
+An invariant real-valued metric is necessarily
+\[
+ d(x,y)=\begin{cases}0,&x=y,\\c,&x\ne y,\end{cases}
+ \qquad c>0,
+\]
+when there are at least two elements. Such metrics exist for every $c>0$.
+\end{corollary}
+\begin{proof}
+There is only one unary equality partition. Swapping two distinct elements
+reverses their order, contradicting an invariant strict total order; a
+transposition moving a selected point contradicts input-independent
+selection. There are exactly two pairwise equality patterns. The metric
+axioms fix the diagonal value at zero and the off-diagonal value at a
+positive constant. Conversely, the displayed function satisfies symmetry,
+separation, and the triangle inequality, and is invariant under all
+permutations. On a singleton the sole metric is zero.
+\end{proof}
+
+Thus all distinct pairs have the same distance under an invariant metric, and the symmetry leaves its positive scale $c$ free. Equality tests, constant quantities, and the scaled discrete metrics survive the symmetry. So do operations that relabel their outputs along with their inputs. For example, a coordinate projection $p_i:P^n\to P$ satisfies $p_i(\pi\boldsymbol{x})=\pi p_i(\boldsymbol{x})$. It selects an entry supplied by its argument. Giving one proposal an intrinsically higher grade or privileging it independently of the inputs would require further individuating data. Their place in the construction must be justified separately.
+
+\subsection{Historical support, trajectories, and reports}
+
+A log may record several failed attempts before a construction succeeds. Which of those failures affects the success claim depends on which attempts the later construction actually requires as premises. Record each retained act's occurrence, target, specified use, and required predecessors before assessing the report.
+
+\begin{definition}[Locally checked dependency record]
+\label{struct:dependency-record}
+Let $H$ be a finite directed acyclic graph. An edge $u\to v$ declares that
+$v$ requires $u$ as a standing-bearing premise. Each vertex has a local
+check result $a(v)\in\{0,1\}$ for its fixed occurrence and specified use.
+The check includes target and application conditions but does not silently
+replace the occurrence or remove a required premise. Define its support
+recursively in a topological order by
+\[
+ s_H(v)=a(v)\wedge\bigwedge_{u\to v}s_H(u),
+\]
+with the empty conjunction equal to $1$.
+\end{definition}
+
+The recurrence can be evaluated for any given local results. To use positive support as evidence of standing, a concrete checker must also establish the soundness of its local rules and the accuracy of its dependency record. Section~\ref{conserv:section} gives agreement between two encodings of a local answer when each has an independent warrant for the same determinate question. The next theorem first identifies exactly which local results contribute to support.
+
+\begin{theorem}[Exact support and retained failure]
+\label{struct:support-conservation}
+For every vertex $v$,
+\[
+ s_H(v)=1
+ \quad\Longleftrightarrow\quad
+ a(u)=1\ \text{for every ancestor $u$ of $v$, including $v$}.
+\]
+A failed required ancestor therefore prevents positive support at every
+descendant retaining it. An extension preserving all old occurrence records,
+local results, and predecessor lists preserves every old support value.
+Any new vertex depending on an old unsupported vertex is unsupported.
+\end{theorem}
+\begin{proof}
+Induct in a topological ordering. A source has support equal to its local
+result. At a later vertex, the recurrence requires its own positive local
+result and positive support at every immediate predecessor. By induction,
+this is exactly positivity at every ancestor of those predecessors and at
+the vertex itself, which is the full ancestor set. In an extension, the
+recurrence for each old vertex has unchanged inputs, so the same induction
+preserves its value. An unsupported required predecessor forces a zero
+conjunct at its dependent vertex, and hence along every retained dependent
+path.
+\end{proof}
+
+\begin{lemma}[Local soundness gives global standing]
+\label{struct:local-global}
+Let $J(v)$ be the standing-bearing assertion about the fixed occurrence
+and use of $v$. Suppose the local verification procedure establishes,
+for each vertex, the rule
+\[
+ a(v)=1\ \wedge\!\bigwedge_{u\to v}J(u)\quad\Longrightarrow\quad J(v).
+\]
+Then $s_H(v)=1$ implies $J(v)$ at every vertex.
+\end{lemma}
+\begin{proof}
+Induct in a topological ordering. Positive support supplies a positive
+local result and positive support at every predecessor. The induction
+hypothesis supplies their assertions $J(u)$; the verified local rule
+then gives $J(v)$. At a source there are no premise assertions to discharge.
+\end{proof}
+
+A checker must verify each local rule against the original use specification. If support is negative, this certificate has failed to establish $J(v)$. The converse $J(v)\Rightarrow s_H(v)=1$ would require completeness of the checks.
+
+\begin{corollary}[Finite trajectory certification]
+\label{struct:trajectory}
+For a finite nonempty dependency path $v_0\to\cdots\to v_n$, define
+coherence to mean $s_H(v_i)=1$ at every index. Then coherence is equivalent
+to $s_H(v_n)=1$. Coherent paths have coherent prefixes. Concatenating two
+paths at a shared endpoint yields a coherent path exactly when both paths
+are coherent. A path containing a failure remains incoherent under every
+extension preserving the old occurrence records, local results, and predecessor
+lists as in Theorem~\ref{struct:support-conservation}.
+\end{corollary}
+\begin{proof}
+Every earlier path vertex is an ancestor of the terminal vertex. Positive
+terminal support therefore implies positive support at each earlier vertex
+by Theorem~\ref{struct:support-conservation}; the converse is immediate.
+Prefix preservation and the composition equivalence follow because their
+vertices are respectively a subset and the union of the component vertices.
+A retained failure remains an unchanged witness in every such extension.
+\end{proof}
+
+This result applies along required dependency edges. A more general transition relation needs its own reason for any propagation of failure. A later construction can succeed on a fresh dependency record even though an earlier attempt failed. Its new support establishes a result about the later construction and leaves the earlier occurrence's support as originally assessed.
+
+\begin{theorem}[Reports from local evidence]
+\label{struct:report-soundness}
+Consider the checking procedure for a positive report about $v$ against
+the fixed record $H$ that accepts exactly when the following checks pass:
+authenticity of the original occurrences, completeness of all required
+predecessor lists throughout the ancestor subgraph, and sound positive
+local evidence for every vertex there. Then acceptance implies
+$s_H(v)=1$ and, under the verified local rules of
+Lemma~\ref{struct:local-global}, the standing-bearing assertion $J(v)$.
+Conversely, suppose $s_H(v)=1$, the ancestor record has verifiable evidence
+of its authenticity and complete required predecessor lists, and valid
+positive evidence for every required local check is available. Then these
+data give an accepting certificate for this checking procedure.
+\end{theorem}
+\begin{proof}
+Completeness of the dependency check identifies exactly the required
+ancestors. Sound local evidence establishes $a(u)=1$ for each of them.
+Theorem~\ref{struct:support-conservation} gives positive support at $v$,
+and Lemma~\ref{struct:local-global} gives $J(v)$ when its local soundness
+conditions hold.
+Conversely, positive support makes every recorded required ancestor
+positive. The stipulated authenticity and completeness evidence establishes
+that the finite record is the right record; the available positive local
+evidence then supplies the remaining checks. Since acceptance is exactly
+success of these checks, the resulting certificate is accepted.
+\end{proof}
+
+A report that omits a required predecessor can make every displayed check look successful. The checker must compare the disclosed lists against the original record at each ancestor. Duplicating the report supplies no additional local evidence.
+
+\begin{proposition}[Support preservation under lawful role reindexing]
+\label{struct:role-preservation}
+Let $h:H\to H'$ be an isomorphism of finite dependency records preserving
+the identified occurrences, required uses, dependency edges, and local
+check results. If the records carry role assignments, require $h$ also to
+preserve their role eligibility and joint compatibility data. Then
+$s_{H'}(h(v))=s_H(v)$ for every vertex. Correspondingly transported complete
+local evidence preserves acceptance by the preceding report procedure.
+\end{proposition}
+\begin{proof}
+The isomorphism identifies the predecessor sets and their local results.
+Induction in a topological ordering makes the two support recurrences equal.
+The same identification transports exactly the ancestor lists and local
+evidence inspected by the report checker, preserving its checks.
+\end{proof}
+
+Reindexing therefore preserves the support of an existing assignment when the identified uses, eligibility, compatibility, and dependencies are preserved. Existence or uniqueness of an occupant requires its own grounds. In particular, a faithful reindexing can change how a failed occurrence is named while preserving exactly what its original record supports.

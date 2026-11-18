@@ -1,0 +1,48 @@
+\section{Where a certificate acquires warrant}
+\label{core:authorization-section}
+
+The two trial logs of Section~\ref{conserv:section} make a factual claim with the same truth value. Each gives a reading of 12 and supports the same arithmetic comparison with 10. Their acquisition histories differ. To test which log warrants the use of that reading as evidence about the current trial, assign a judgment to each actual step and justify the rules that connect them.
+
+\begin{definition}[Certificate and authorization boundary]\label{core:certificate}
+A certificate for a claim is a finite derivation from interpreted premises and rule instances. Each rule specifies its conclusion and its finite list of required judgments. A finite acyclic graph can share premises or intermediate results. Unfolding the dependencies selected for the conclusion gives a finite derivation tree.
+
+Fix the target domain and its uses before reading the certificate. A data judgment asserts a fact with specified validity condition $D(s)$. A target judgment $T(x,u,a)$ asserts that answer $a$ has standing for use $u$ at original bearer $x$. Its validity condition is the original incidence $J(x,u,a)$. The interpretation determines which judgment each occurrence asserts, even when two occurrences concern the same bearer. A boundary occurrence is a target judgment with no target judgment anywhere in its strict supporting subderivations.
+\end{definition}
+
+A source-to-conclusion path has a first target judgment whenever it contains one. Different paths can have different first judgments. At a merge, a judgment first on one path can have an earlier target on another. The lemma below selects an occurrence whose entire supporting subtree is free of earlier target judgments. Here a \emph{cut} locates the entry of target warrant into a derivation. Gentzen's syntactic cut rule concerns the organization of inferences. Eliminating that rule leaves the present question about warrant intact.
+
+\begin{lemma}[Soundness and the finite authorization cut]\label{core:authorization-cut}
+Suppose every available premise is valid and each rule takes valid judgments in all its required positions to a valid conclusion. A certificate ending in $T(x,u,a)$ establishes $J(x,u,a)$. It contains a boundary occurrence $T(y,v,b)$ with $J(y,v,b)$. That occurrence is a warranted premise or the conclusion of a justified rule instance whose supporting subderivations contain only data judgments. This includes a rule with no premises.
+\end{lemma}
+\begin{proof}
+Induct up the certificate. At a premise, its independent evidence establishes the stated validity condition. At a rule instance the induction hypothesis gives validity at each required input. Local soundness gives validity at its conclusion. At the root this is $J(x,u,a)$.
+
+Among the target judgments in the tree choose one of greatest depth. Such a judgment exists because the root asserts a target and the tree is finite. Every strict supporting descendant of the chosen judgment is a data judgment. Applying the same soundness argument to its subtree gives $J(y,v,b)$. The last step in that subtree is either the specified premise or the rule that takes those inputs to the target judgment.
+\end{proof}
+
+The witness belongs to the use the selected step actually licenses. A line that merely copies a bearer identifier can be a valid data judgment even when the bearer qualifies for the final use. Counting the line itself as warrant would lose the distinction the opening example exposes. The domain must justify each premise and establish the soundness of each rule used. Assigning the desired answer to the last line leaves that obligation open.
+
+\begin{theorem}[No governance-free faithful lower generator by finite certificate]
+\label{core:no-lower-generator}
+If a calculus has no target premise and every rule with only data inputs has a data conclusion, no finite certificate derives a target judgment. In a sound calculus that does derive one, a warranted boundary occurrence can be located in the particular derivation of the claim. Its original incidence gives it standing for its own use. The subsequent rules use that judgment at its specified input and, together with the other required premises, establish the final claim.
+\end{theorem}
+\begin{proof}
+For the exclusion, induct on a proposed derivation. Every premise is a data judgment. If all children are data judgments, the hypothesis on rules makes the conclusion a data judgment as well. This covers nullary rules. The root therefore cannot be a target judgment.
+
+For a successful derivation use Lemma~\ref{core:authorization-cut}. At its chosen boundary, $J(y,v,b)$ gives positive qualification by Proposition~\ref{core:intrinsic-qualification}. Theorem~\ref{core:necessity} identifies the kernel work of that incidence. To follow this occurrence through the proof, remove its subtree, leaving its exact premise position open. Keep the rules above that position and their sibling subderivations fixed. Reinserting the removed subtree reconstructs the given derivation. At each successive rule the open position supplies its required judgment and the siblings supply the other inputs. Local soundness then carries validity to the root.
+\end{proof}
+
+For example, the observation that the current trial yielded 12 can warrant a further judgment that it reached 10. These are distinct uses with a specified inference between them. The theorem locates a boundary within the given justification. Another derivation may establish the same conclusion through a different route. A physical law, decoder, or external calculation can explain exactly why an inference succeeds. To use its result in the certificate one must establish that its premises and rule apply to the original claim. This is the sense in which a lower-level explanation retains the authorization work. The finite proof leaves infinitary and cyclic justifications open.
+
+\begin{proposition}[What a reduced certificate can warrant]\label{core:underdetermination}
+Let $A(h)$ mean that the complete history $h$ warrants a specified use under independently fixed conditions. A reader receives only $r(h)$. On a realized code $c$, a sound reader can affirm warrant exactly when every history with $r(h)=c$ warrants the use. It can deny warrant exactly when every such history lacks warrant. If the fibre contains both kinds of history, every sound reader using only $c$ must withhold a verdict.
+\end{proposition}
+\begin{proof}
+A reader gives one response to $c$ and that response must be correct for every history producing it. Thus affirmation requires $A$ throughout the fibre and denial requires its negation throughout. Conversely, define a partial reader on realized codes by affirming on uniformly positive fibres, denying on uniformly negative fibres, and withholding a verdict on mixed fibres. It is sound and returns every definite verdict available to any sound reader. The construction is semantic and uses classical logic. It makes no assumption that fibre membership or uniformity is decidable by an algorithm.
+\end{proof}
+
+Return to the two trials. An acquisition warrants the reading of its own trial, and a relay preserves that link. Applying the threshold test to a reading observed in this way warrants the answer for that trial. An origin-aware checker can follow the relay to its acquisition, compare the origin with the target trial, and then test the reading. Induction on the trace proves that the checker yields a verdict exactly when the observation and threshold rules warrant it. A physical implementation must establish independently which acquisition event its record identifies.
+
+Both reduced logs may specify the current trial, the value 12, and one relay. These codes agree exactly. Their full traces disagree on whether they supply evidence from the current trial. Proposition~\ref{core:underdetermination} forces abstention on that evidentiary question for a reader of this log alone. The threshold question still has the definite answer yes. The missing distinction concerns the source of the report.
+
+The same proposition explains how bare data can underdetermine a policy. On a common base frame take immutable occurrence records $z,p,n$, one target and use, and identity contexts. One adequate realization warrants $z,p$ and another warrants only $z$. Both reject $n$ and retain their original assessments. A reader of the shared trace for $p$ cannot recover both policies. The replay example gives a stronger test in another direction. Even with the policy fixed, erasing the source can hide whether the certificate meets it. Section~\ref{core:contract-section} specifies what an encoding must preserve once the whole task is fixed.

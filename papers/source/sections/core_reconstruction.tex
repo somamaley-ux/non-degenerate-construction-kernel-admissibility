@@ -1,0 +1,110 @@
+\section{Reconstructing the four governance roles}\label{core:necessity-section}
+
+Proposition~\ref{core:objecthood} identifies commitments incurred by an actual determinate incidence. We now ask what functions a realization must perform to meet them.
+
+\begin{theorem}[Necessity of the four-role kernel]\label{core:necessity}
+Every target-adequate realization supplies Reference, Standing, Admissibility, and Irreversibility. Consequently every non-degenerate determinate constructional object or incidence instantiates all four. Their implementation can be combined or distributed.
+\end{theorem}
+\begin{proof}
+\emph{Reference.} By (A1), each evaluated performance concerns an identifiable target. A faithful change of presentation must preserve the assignment of that target to the performance. This supplies $\RefK$ even when the presentations use different names.
+
+\emph{Standing.} Fix a performance, a use, and its conditions. By (A2), a favorable assessment makes the performance available as a basis for that use under those conditions. What gives the assessment its force is the performance's actual qualification there. This is $\St$. A qualification established for one use need not carry over to a different use.
+
+\emph{Admissibility.} The same (A2) assessment asks whether the complete conditions for the use obtain together at the identified incidence. A crossing in one trial and absence of outside support in a different trial cannot establish an unaided crossing. This requirement of joint satisfaction is $\Adm$. By (A1), (A3), and (A4), any subsequent reliance must preserve the bearer, the original occasion, and the connection of these grounds to the claimed use. Standing answers whether the use is warranted. Admissibility identifies what must obtain together for that warrant.
+
+\emph{Irreversibility.} By (A3), the historical claim concerns the performance under its original conditions. A later success has its own occurrence. Attributing it to the original performance would surrender the very distinction that fixes the historical subject. Retaining this distinction supplies $\Irr$.
+
+These functions give $K=\{\Adm,\St,\RefK,\Irr\}$. Proposition~\ref{core:objecthood} supplies the four commitments whenever the hypothesized non-degenerate determinate object or incidence is realized.
+\end{proof}
+
+\begin{lemma}[Historical non-substitution]\label{core:historical-fixation}
+Fix a realization, an original occurrence and its conditions, and a specified historical use. If the use lacks warrant on those data, supplying different data later cannot warrant it at the unchanged original occurrence on those original data.
+\end{lemma}
+\begin{proof}
+Definition~\ref{core:act-identity} identifies the occurrence independently of its verdict. With the same use and original data, (A2) retains the original answer. If an intervention changes the data, (A3) requires attribution of the new answer to the changed performance or conditions. A later discovery can correct a mistaken report about the original data.
+\end{proof}
+
+\begin{proposition}[Role completeness]\label{core:role-completeness}
+For the declared constructional questions, every governance-relevant difference affects Reference, Standing, Admissibility, or Irreversibility, possibly several together. A further substantive condition can change a governed answer through one of these functions.
+\end{proposition}
+\begin{proof}
+A changed bearer or target affects Reference. Changed qualification for a use affects Standing. A change in which conditions hold together or in whether their joint use survives a declared context affects Admissibility, including the definedness of that use. Substitution of the original occasion or its historical conditions affects Irreversibility and can also affect Reference. These cases cover the questions in the declared frame. A difference that leaves all their answers unchanged introduces no distinction within that frame.
+\end{proof}
+
+\paragraph{Testing a fifth role.}
+Suppose independent verification is proposed as a fifth condition of determinate objecthood. On Monday a bridge carries a car across a gap unaided. On Tuesday an inspector examines the recording. What changed on Tuesday? Monday's crossing already had its bridge, load, support conditions, and occurrence. Tuesday's inspection can warrant a report about Monday. If the task was to issue an independently verified certificate, inspection also supplies a condition for that distinct use.
+
+The same question must be open for any proposed fifth function. What difference does it make to the original construction, on grounds independent of the four role names? The account then owes an identification of the function that does the work. Fixing a list of observations in advance prevents changing it to fit the answers. Its completeness still requires justification from the original task. An independently required question omitted from the list defeats that completeness claim. A difference constitutive of this same determinate incidence that escapes all four functions would defeat the claimed exhaustion.
+
+\begin{proposition}[Mutual closure of the realized roles]\label{core:mutual-closure}
+In a complete constructional realization the four roles form a closed interface. Retaining the work of one entails retaining the work to which it is accountable in the realization as a whole.
+\end{proposition}
+\begin{proof}
+Admission of a use gives a bearer standing for it. That standing has an identifiable subject and target. Historical attribution fixes their original occurrence and conditions. Preserving that attribution in subsequent use requires the conditions for faithful use to hold together there. The argument returns in this way to admissibility.
+\end{proof}
+
+One inference rule can identify a proof occurrence and warrant its use. Functional necessity allows such overlap and leaves open whether the axioms of a particular presentation are logically independent.
+
+\subsection{What an exact realization must preserve}
+
+The claim that a function survives in an encoding admits a direct test. Specify the observations required by the original task and compare presentations that the encoding assigns the same code.
+
+\begin{theorem}[Exact realization of the original observations]\label{core:realization-necessity}
+Let $F:X\times A\to\mathrm{Prop}$ be an independently fixed family of original observations, $\rho:P\to X$ the interpretation of presentations, and $e:P\to C$ their encoding. A reader $R:C\times A\to\mathrm{Prop}$ satisfying
+\begin{equation}\tag{N1}\label{core:exact-reader-equation}
+ R(e(p),a)\ \Longleftrightarrow\ F(\rho(p),a)
+ \qquad \text{for all }p,a
+\end{equation}
+exists exactly when, for all $p,p'$ and $a$,
+\begin{equation}\tag{N2}\label{core:fibre-necessity-equation}
+ e(p)=e(p')\ \Longrightarrow\
+ \bigl(F(\rho(p),a)\leftrightarrow F(\rho(p'),a)\bigr).
+\end{equation}
+Exact readers agree on every observation on the realized code image. For the identity observations $F(x,z)\equiv x=z$, the criterion reduces to $e(p)=e(p')\Rightarrow\rho(p)=\rho(p')$.
+\end{theorem}
+\begin{proof}
+An exact reader gives one answer at each $(e(p),a)$, so applying~\eqref{core:exact-reader-equation} to presentations with the same code gives~\eqref{core:fibre-necessity-equation}. Conversely, define
+\[
+ R(c,a)\ \Longleftrightarrow\
+ \exists p'\,\bigl(e(p')=c\ \wedge\ F(\rho(p'),a)\bigr).
+\]
+If $F(\rho(p),a)$ holds, $p$ witnesses $R(e(p),a)$. In the reverse direction, a witnessing $p'$ has the same code as $p$, and~\eqref{core:fibre-necessity-equation} transfers the observation. At a realized code, applying~\eqref{core:exact-reader-equation} to any presentation of it gives agreement of every exact reader. For identity observations take $z=\rho(p)$ to obtain equality of the interpreted subjects. That equality in turn preserves all identity observations.
+\end{proof}
+
+Coverage of the original task is a separate requirement. A reader may answer perfectly for the trials it represents while omitting the only successful trial. A promise to cover every original bearer requires a presentation of each one. A promise to cover each distinguishable profile requires a presentation exhibiting each such profile. Criterion~\eqref{core:fibre-necessity-equation} tests the presentations actually supplied.
+
+\begin{corollary}[Witnesses against a proposed realization]\label{core:realization-defects}
+A given reader fails exactness precisely if it omits a true original observation or asserts a false one. An encoding admits no exact reader precisely if two presentations with the same code differ on a required original observation.
+\end{corollary}
+\begin{proof}
+The two reader defects are the two ways the biconditional~\eqref{core:exact-reader-equation} can fail. The obstruction for an encoding is the failure of~\eqref{core:fibre-necessity-equation}. Classical logic extracts the witnesses from negated universal claims. Any exhibited witness refutes the corresponding claim directly.
+\end{proof}
+
+For example, a use requires two conditions at the same position. In one arrangement both hold only on the left. In another the first holds only on the left and the second only on the right. An encoding that records whether each holds somewhere gives two positive answers in both cases. No reader of those answers can recover whether the two conditions held together.
+
+\begin{definition}[Coverage and functional deletion]\label{core:deletion}
+A realization covers a role when its mechanisms jointly perform its work. Functional deletion removes that work from the whole realization, including its implicit, derived, and distributed means of performing it.
+\end{definition}
+\begin{theorem}[Functional minimality]\label{core:minimality}
+No realization obtained by functionally deleting a kernel role remains sufficient for the same complete task of non-degenerate determinate construction.
+\end{theorem}
+\begin{proof}
+If the reduced realization remained sufficient, Theorem~\ref{core:necessity} would recover the supposedly deleted function. For a proposed encoding of the same task, hold fixed the required original cases and observations. If they remain covered and exactly recoverable, their work survives. If a required case is dropped, coverage fails. Among the supplied cases, Corollary~\ref{core:realization-defects} gives witnesses for failure of the reader or impossibility of an exact reader.
+\end{proof}
+
+\subsection{Agreement under one complete contract}\label{core:contract-section}
+
+\begin{definition}[Complete governed contract]\label{core:contract}
+A complete governed contract fixes the base observation frame and the independently warranted answer conditions for every question required by the original task, including partial-operation definedness and the effects of its declared contexts. Its profile is
+\[
+ \Pi_D:E_D\longrightarrow\prod_{q\in\mathcal Q_D}(Y_q\sqcup\{\bot\}),
+\]
+where $Y_q$ contains the ordinary answers and the fresh value $\bot$ records undefinedness. Governance equivalence under a proposed identification means preservation and reflection of this complete profile.
+\end{definition}
+
+\begin{proposition}[Exact preservation and the limit of role uniqueness]\label{core:exact-equivalence}
+Realizations exact for the same complete contract agree on every declared answer under their identified representations. Coverage of the roles alone permits different answers on a common base frame. A condition changing a declared answer changes the contract. A condition preserving every answer can refine the implementation while preserving the contract's governance content.
+\end{proposition}
+\begin{proof}
+Each exact realization recovers every coordinate of $\Pi_D$, including undefinedness, at the identified input. Its values therefore agree with those of any other exact realization there. For the limit of this conclusion, take three identified trials with readings $0,1,2$ and the base question of admission. One contract admits readings of at least $1$, another readings of at least $2$. Each can retain the original trials, fix their targets, test its full condition there, and warrant exactly the admissions its rule licenses. The contracts disagree at $1$. Changing a warranted answer changes a coordinate of the contract. Leaving all coordinates fixed preserves their common profile.
+\end{proof}

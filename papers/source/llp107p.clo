@@ -1,0 +1,183 @@
+%%
+%% This is file `llp107.clo',
+%%
+\ProvidesFile{llp107p.clo}[2023/12/14 v0.12  A document class size option for LLP]
+%%% w wersji 0.11 dodano \BRtitle oraz \BRbt
+%%% w wersji 0.12 dodano: Title for Book Review
+%%%%%%%%%%% dla 10.7pt (xs) %%%%%%%%%%%%
+ \def\@VIIviiipt{7.8pt}%
+ \def\@VIIIivpt{8.4pt}%
+ \def\@VIIIviiipt{8.8pt}%
+ \def\@IXvpt{9.5pt}%
+ \def\@IXviiipt{9.8pt}%
+ \def\@IXpt{9pt}%
+ \def\@Xvpt{10.5pt}%
+ \def\@Xviipt{10.7pt}%
+ \def\@XIpt{11pt}%
+ \def\@XIviipt{11.7pt}%
+ \def\@XIIIpt{13pt}%
+ \def\@XVpt{15pt}
+ \def\@XVIIIvpt{18.5pt}%
+ \def\@XXIIIpt{23pt}%
+\renewcommand\normalsize{%
+   \@setfontsize\normalsize\@Xviipt{13.2}% by³o 13.05
+   \abovedisplayskip 10.5\p@ \@plus2\p@ \@minus5\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 6.5\p@ \@plus3\p@ \@minus3\p@
+   \belowdisplayskip \abovedisplayskip
+   }
+\normalsize
+\newcommand\small{%
+   \@setfontsize\small\@IXviiipt{12} %by³o {11.95}%
+   \abovedisplayskip 9.5\p@ \@plus2\p@ \@minus4\p@
+   \abovedisplayshortskip \z@ \@plus2.5\p@
+   \belowdisplayshortskip 5\p@ \@plus2.5\p@ \@minus2.5\p@
+   \belowdisplayskip \abovedisplayskip
+}
+\newcommand\abstractsize{%
+   \@setfontsize\abstractsize\@ixpt{11.1} %{10.97}%
+   \abovedisplayskip 9\p@ \@plus3\p@ \@minus4\p@
+   \abovedisplayshortskip \z@ \@plus2\p@
+   \belowdisplayshortskip 4\p@ \@plus2\p@ \@minus2\p@
+   \belowdisplayskip \abovedisplayskip
+}
+\newcommand\footnotesize{%
+   \@setfontsize\footnotesize\@VIIIviiipt{10.75} % by³o {10.6}%
+   \abovedisplayskip 8\p@ \@plus2\p@ \@minus4\p@
+   \abovedisplayshortskip \z@ \@plus\p@
+   \belowdisplayshortskip 3\p@ \@plus1\p@ \@minus2\p@
+   \belowdisplayskip \abovedisplayskip
+}
+\newcommand\scriptsize{\@setfontsize\scriptsize\@VIIviiipt{9.62}} % by³o{9.5}}
+\newcommand\tiny{\@setfontsize\tiny\@vipt\@viipt}
+\newcommand\large{\@setfontsize\large\@XIviipt{14}}
+%by³o xii na 14, teraz 11.7 na 14
+\newcommand\Large{\@setfontsize\Large\@XIIIpt{15.8}}
+%by³o xiv na 18, teraz 13 na 15.8
+\newcommand\LARGE{\@setfontsize\LARGE\@XVpt{18.3}}
+%by³o xvii na 22, teraz 15 na 18.3
+\newcommand\huge{\@setfontsize\huge\@XVIIIvpt{22.5}}
+%by³o xx na 25, teraz 18.5 na 22,5
+\newcommand\Huge{\@setfontsize\Huge\@XXIIIpt{28}}
+%by³o xxv na 30, teraz 23 na 28
+%\def\secondarysize{\small}
+\setlength\smallskipamount{.25\baselineskip \@plus.125\baselineskip
+        \@minus.0625\baselineskip}
+\setlength\medskipamount{.5\baselineskip \@plus.25\baselineskip
+        \@minus.125\baselineskip}
+\setlength\bigskipamount{1\baselineskip \@plus.5\baselineskip
+        \@minus.25\baselineskip}
+\setlength\headheight{\baselineskip}
+\setlength\headsep{.275in}
+%% w MW by³o \baselineskip plus \addtolength\headsep{2pt}
+%%% .275in = 7mm (tyle by³o w starej klasie LLP).
+%%% Wg WM w stylu 11pt: (13,6+2) x 0.3514=4.9mm
+%%% Gdyby zachowaæ przepis WM do 10.5/12.8: (12,8+2) x 0.3514=5.2mm
+%%% Wg WM w stylu 10pt: (12+2) x 0.3514=5.5mm
+\setlength\topskip   {11\p@}
+%% w MW  {\@basesize\p@}, czyli 10pt
+\setlength\footskip{12mm}
+%% w MW {2\baselineskip}    czyli 8.9mm
+\setlength\maxdepth{.5\topskip}
+\if@marginparsused
+\setlength\marginparsep{1cc}
+\setlength\marginparwidth{4cc}
+\setlength\marginparpush{.5\baselineskip}
+\else
+\setlength\marginparsep{0cc}
+\setlength\marginparwidth{0cc}
+\def\marginpar{\ClassError{mwcls}{Marginpars are disabled by
+    default in this class.\MessageBreak  Use `withmarginpar'
+    option to enable}{}\global\let\marginpar\@gobble}
+\fi
+\setlength\columnsep{2cc}
+\setlength\columnseprule{0\p@}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%% wysokoæ textu   %%%%%
+\setlength\textheight{38\baselineskip}
+%% Do vol. 20 by³o 37 wierszy na 13.6 pt co daje 503,2 pt
+%% Do vol. 25.1 by³o 38 x 13,05 pt, co daje 495,9 pt, mniej ni¿ poprzednio
+%% Teraz jest 38 x 13,2 pt, co daje 501,6 pt, mniej ni¿ poprzednio
+\addtolength\textheight{\topskip}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setlength\footnotesep{9.7\p@} %%% w MW by³o 6.65\p@
+  %%%%%% w starym by³o {7.7\p@} ale llp.sty dodawa³ 2.pt
+\setlength{\skip\footins}{9\p@ \@plus 4\p@ \@minus 2\p@}
+\setlength\floatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\textfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\intextsep   {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\dblfloatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\dbltextfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{8\p@ \@plus 2fil}
+\setlength\@fpbot{0\p@ \@plus 1fil}
+\setlength\@dblfptop{0\p@ \@plus 1fil}
+\setlength\@dblfpsep{8\p@ \@plus 2fil}
+\setlength\@dblfpbot{0\p@ \@plus 1fil}
+%%
+%%%%%%%%=================================%%%%%%%%
+%%%%% Author(s) and Title %%%%%%%%%%%%%%%%%
+%%%%%%%%================================%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%% AUTHORS and TITLE %%%%%%%%%%
+%%%%%%%%%%%%%%% For all %%%%%%%%%%%%
+\newlength{\odpotytul}
+\setlength{\odpotytul}{4mm}
+%\newcommand{\authorfont}{\fontseries{b}\fontsize{12.7}{15.25pt}\selectfont}
+\newcommand{\authorfont}{\fontseries{b}\fontsize{12}{14.4pt}\selectfont}
+%\newcommand{\authorfont}{\fontseries{b}\fontsize{11.5}{13.8pt}\selectfont}
+%\newcommand{\titlefont}{\fontseries{b}\fontsize{13.7}{16.4pt}\selectfont}
+\newcommand{\titlefont}{\fontseries{b}\fontsize{14}{16.7pt}\selectfont}
+%%%%%%%%%%%%%%%%%%%%%%%% Title for Book Review
+\newcommand\BRjtitle[1]{%
+\begin{center}
+{\titlefont BOOK REVIEW}\\[10mm]
+\titlefont #1
+\end{center}
+\vspace{\odpotytul}%
+}
+%%%%%%%%%%%%%%%%%%%%%%%% Title for Book Reviews
+\newcommand\BRtitle[1]{%
+\begin{center}
+{\titlefont BOOK REVIEWS}\\[10mm]
+\titlefont #1
+\end{center}
+\vspace{\odpotytul}%
+}
+\newcommand\BRtb{%
+\begin{center}
+{\titlefont BOOK REVIEWS}
+\bigskip
+\end{center}
+\vspace{\odpotytul}%
+}
+%%%%%%%%%%%%%%%%%%%%%%%% One Author
+\newcommand\AuthorTitle[2]{%
+\begin{center}
+{\authorfont #1}\\[5mm]
+\titlefont #2
+\end{center}
+\vspace{\odpotytul}%
+}
+%%%%%%%%%%%%%%%%%%%% Two Authors & Title
+\newcommand\twoAuthorsTitle[3]{%
+\begin{center}
+{\authorfont #1}\\[4.5pt]
+{\authorfont #2}\\[5mm]
+\titlefont #3
+\end{center}
+\vspace{\odpotytul}%
+}
+%%%%%%%%%%%%%% Three Authors & Title %%%%%%%%%%%%%%%
+\newcommand\threeAuthorsTitle[4]{%
+\begin{center}
+{\authorfont #1}\\[4.5pt]
+{\authorfont #2}\\[4.5pt]
+{\authorfont #3}\\[5mm]
+\titlefont #4
+\end{center}
+\vspace{\odpotytul}%
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\endinput
+%%
+%% End of file `llp107.clo'.

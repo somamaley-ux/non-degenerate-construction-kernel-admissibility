@@ -1,0 +1,93 @@
+\section{Original incidence, qualification, and the transfer of warrant}
+\label{core:necessity-mathematics}
+
+An application must supply a subject, a specified use, and the conditions under which that use is warranted. The first result constructs qualification from the original incidence relation. The second determines when evidence for one subject can be transferred to another without a substantive domain premise.
+
+\subsection{Qualification from original incidence}
+\begin{definition}[Original incidence semantics]\label{core:original-semantics}
+Let $X$ be the domain of independently identified original objects or occurrences, $U$ the complete specified uses or questions, and $V_u$ their possible result types. The original domain supplies
+\[
+ J(x,u,a),\qquad x\in X,\quad u\in U,\quad a\in V_u.
+\]
+The proposition asserts the actual incidence of $a$ at $x$ under the original conditions of $u$. A printed value requires its own evidence of that incidence. At least one actual triple is witnessed for the nonempty target of the proposition. Define qualification for realizing an answer to $u$ by
+\[
+ Q_J(x,u)\quad\Longleftrightarrow\quad
+       \exists a\in V_u\;J(x,u,a).
+\]
+If $J$ lists all outcomes of an experiment, $Q_J$ says that an outcome occurs; it does not say that a chosen outcome or practical success condition is realized. For a specified successful use, $J$ must be that use's original witness relation. A substantive use can equivalently be supplied directly by its independently interpreted satisfaction condition $Q(x,u)$. It is represented in this form by taking a one-point result type and setting $J(x,u,*)\leftrightarrow Q(x,u)$.
+\end{definition}
+
+The carrier $X$ consists of semantic identities at the level of the original claim. Coordinate strings, gauge descriptions, and redundant records belong to a presentation space $P$, with an independently justified interpretation $\rho:P\to X$. They need not be different elements of $X$. Where the original claim concerns a complete performance, its occurrence, arrangement, conditions, and target are identified before its verdict, as in Definition~\ref{core:act-identity}. A domain may require a quotient to express that identification. The domain criteria must justify that quotient independently of any conflicting answers.
+
+\begin{proposition}[Intrinsic qualification and semantic assessment]
+\label{core:intrinsic-qualification}
+For every original incidence relation $J$, an actual instance $J(x,u,a)$ qualifies its bearer for that incidence. A successful positive qualification report at $(x,u)$ requires $Q_J(x,u)$; a settled negative report requires $\forall a\,\neg J(x,u,a)$. These qualifications are incompatible. In classical logic there is exactly one such Boolean qualification answer at each complete $(x,u)$, and its value is true exactly when $Q_J(x,u)$ holds. No functionality of $J$ is needed for this qualification result.
+\end{proposition}
+\begin{proof}
+The actual result $a$ witnesses the existential defining $Q_J(x,u)$. A positive witness and absence of every such witness cannot coexist. By excluded middle, either a witness exists or none does. Assign true in the first case and false in the second. This gives existence of the canonical qualification answer. Any other answer meeting the same original satisfaction condition has the same polarity, proving uniqueness. An independently specified use condition is covered by the one-point construction in Definition~\ref{core:original-semantics}.
+\end{proof}
+
+Qualification is fixed by $J$ before this characteristic function is written. The function records a truth settled by the incidence relation. The actual-instance and incompatibility arguments are constructive. Classical logic supplies the total Boolean presentation of qualification; this is not a derivation of excluded middle from the kernel, an executable decision procedure, or a claim that every experiment has one physical outcome. A relation may have several incident values while existence of some incident value remains one qualification question. Uniqueness of a particular result is the separate premise of Section~\ref{conserv:section}. An unanswered query is likewise not a proved negative qualification.
+
+\subsection{When a warrant transfers}
+\begin{lemma}[Identity separation and unconditional warrant transfer]
+\label{core:identity-transfer}
+For original subjects $x,y\in X$, the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $x=y$;
+\item for every $z\in X$, $x=z$ if and only if $y=z$;
+\item $\forall F:X\to\mathrm{Prop},\;F(x)\Rightarrow F(y)$: every original predicate true of $x$ is true of $y$, without a further domain premise.
+\end{enumerate}
+The same assertion applies to complete original claim indices, including their bearer, use, conditions, and proposed result.
+\end{lemma}
+\begin{proof}
+Equality permits substitution in every predicate, giving (ii) and (iii). In (ii), take $z=x$. For (iii), choose the identity predicate $F(t)\equiv(t=x)$. Its truth at $x$ forces $y=x$. Equivalently, for $x\ne y$ this predicate is a concrete true-at-source, false-at-destination witness against an unconditional transfer rule.
+\end{proof}
+
+The quantifier over predicates tests a transfer claimed without a substantive domain justification. It does not prohibit a particular theorem proving that a particular property passes between distinct objects. Such a theorem supplies the further premise. Nor are identity predicates proposed measurements or pre-fixational selectors. They express what a claim to retain this already identified subject means. They are equivariant: under an identity-preserving relabeling, both subject and comparison parameter are relabeled. No preferred occupant is selected.
+
+This gives a precise defense of answer accountability. An incidence at a different ground is not, solely by being an incidence, evidence for the original claim. A successful use must establish the original satisfaction condition or supply a proved relation that entails it. A false report can remain a determinate physical inscription while failing that report-role. Its own occurrence and its incorrect claim are different original questions.
+
+\subsection{The obligation to recover the original observations}
+
+Theorem~\ref{core:realization-necessity} applies the transfer question to a code. For the identity family, each realized code determines the original subject of any presentation producing it. The fibre condition makes this assignment independent of the presentation. Any previously specified predicate on that subject is then recoverable in the semantic sense, even if establishing its truth in practice requires further evidence. The identity encoding of the original domain gives one exact realization. Coarser observation families can admit further exact encodings.
+
+Consider a task requiring two conditions at a common position. In one arrangement each condition holds only on the left. In another, the first holds only on the left and the second only on the right. A record that answers separately whether each condition holds somewhere gives the same two positive answers for both arrangements. Only the first arrangement realizes the required conjunction at one position. No reader can recover that distinction from this record. This is a witness to the obstruction of Corollary~\ref{core:realization-defects}. A different defect concerns coverage. A code can preserve every distinction among the trials it represents and still omit the only successful trial. A claim to represent the original successful use must exhibit a presentation of a bearer that qualifies.
+
+The four commitments have identifiable consequences for a reader. For (A1), recovery of the original identity by Theorem~\ref{core:realization-necessity} also recovers any independently fixed target map. For (A2), Proposition~\ref{core:intrinsic-qualification} supplies the assessment on the original relation. For (A3), the original occurrence and its conditions index that relation. Knowledge of the original assessment can be lost while its place in the history remains fixed. For (A4), an inference that transfers a warrant to a different claim requires substantive grounds under Lemma~\ref{core:identity-transfer}. A false assertion gives a witness against exactness. A true assertion can have equally inadequate grounds, as the trial records in Appendix~\ref{core:authorization-section} show.
+
+\subsection{Correction and delayed checking}
+\begin{example}[Derivation, correction, and delayed checking]
+\label{core:proof-example}
+Under implication elimination, the premises $A$ and $A\to B$ can license $B$ in a context in which the premises have standing. The inscription sequence $A,C\to B,B$ does not acquire that license merely because $C$ is supplied later. The completed sequence is a different performance. By contrast, a later check of an unchanged proof object can establish that its original data already satisfied the rule. That is a change in knowledge or certification, not a repair of those original data. Both cases are governed by the kernel; the historical questions differ.
+\end{example}
+
+This example applies Lemma~\ref{core:historical-fixation} to an unchanged mathematical object. A new line can authorize a later inference. Checking the old lines can establish whether the earlier inference already had that warrant. An indefinitely pending check settles neither question. For a physical event whose original conditions allow several outcomes, the set of possible outcomes may be determinate even if no individual outcome is settled by those conditions. Comparing warranted reports of an individual outcome therefore requires the separate determinacy premise in Definition~\ref{conserv:result-incidence}.
+
+\subsection{An incomplete crossing record}\label{sec:interpretation}
+
+In the first bridge trial of Section~\ref{intro:bridge}, the joint gave way. Repair allowed the same artifact to carry the car in a second trial. The bridge persisted through repair, and each performance retained its own arrangement and occurrence. This distinguishes three questions. Did the first trial meet its original conditions? What does the evidence now establish about that trial? Did the repaired bridge succeed on its own trial? Repair can change the answer to the third question. Newly recovered evidence can change the answer to the second. The answer to the first belongs to the original occurrence.
+
+Consider two trials in which the car reaches the far side. In trial $e_b$ the bridge carries it unaided. In trial $e_f$ a finger supplies essential support. In both cases the question fixed before testing was whether the bridge carried the car without assistance. Write $Q(e)$ for the answer to that question and $c(e)$ for a record that retains only whether the car crossed. The facts of the trials give
+\[
+ c(e_b)=c(e_f)=1,\qquad Q(e_b)=1,\qquad Q(e_f)=0.
+\]
+A decoder $d:\{1\}\to\{0,1\}$ would have to assign both values to $d(1)$ to recover $Q$ on these trials. The two performances therefore witness the obstruction in Theorem~\ref{core:realization-necessity}. The precise information lost is whether the recorded crossing took place under the specified support condition.
+
+An enlarged record can distinguish these trials if it supplies warranted support information for each identified crossing. Once two accounts concern the \emph{same} trial and each warrants an answer to the original question there, Theorem~\ref{conserv:local} gives agreement. The fibre obstruction compares distinct trials with the same code. Conservation compares answers about one trial. The difference explains how a fully determinate physical outcome can coexist with an inadequate record.
+
+In the proof-checker example in Appendix~\ref{technical:checking}, adding a missing premise changes the proof performance. Checking an unchanged tree can establish a derivation that its original rules already licensed. Theorem~\ref{struct:support-conservation} draws the corresponding distinction for retained dependencies. A later derivation that still requires a failed premise inherits its failure of support. A fresh derivation must be assessed on the premises it actually uses.
+
+\subsection{An identified physical record}
+
+Consider a record $r$ produced by an instrument during a particular trial, and a later record $r'$ purporting to describe the same trial. Identify the trial, measured quantity, original conditions, and the relation of each record to that trial. A change of coordinates can preserve all these data. Replacing a recording by a display copied from another instrument raises a new question about its provenance.
+
+Two displays may even show the same correct value when only one was connected to the instrument. Independent verification of the value can establish that both inscriptions express a true answer. To use a particular inscription as evidence furnished by the trial, one must establish its connection to that trial. This illustrates answer accountability in (A4). The physical occurrence that made an answer true and the formation of a record on which someone relies are each available for separate assessment.
+
+A physical specification can determine a set of outcomes, a probability distribution, or an actual realized record. These are different queries with different result types. Conservation applies to the result actually claimed, once its determinacy and the individual warrants have been established. Uncertainty about an outcome can survive in the evidence even when the question about the original trial has a determinate answer. A reversible dynamics likewise leaves a determinate historical question about each identified occurrence. Following a reverse evolution supplies a further history with its own incidences.
+
+\subsection{Role occupancy and diagnostic information}
+
+Suppose a target requires roles $r_1,r_2$. Candidate $x$ is eligible for $r_1$ and candidate $y$ for $r_2$. Whether they are jointly compatible is a further question. Even a unique compatible assignment leaves the question of realization: what makes this assignment produce the target? The role architecture and success conditions must be fixed before the candidates are compared.\footnote{For a downstream development of role-occupancy analysis, see \cite{MaleyROC}.}
+
+A failed realization may produce an accurate diagnostic. The report has standing for identifying the failure. The failed construction lacks standing for the proposed use. Admission for that single use is binary, and a task that asks for the reason for refusal requires the representation to retain the diagnostic as well. Bearing the same admission bit therefore permits distinct exact profiles when a required observation distinguishes them.

@@ -1,0 +1,145 @@
+\section{Semantic status and faithful binary representation}
+\label{status:section}
+
+A trial can fail because a joint gave way or because a different support was missing. An admission bit records the refusal in either case. A reader asked why the trial failed must distinguish the two explanations. This raises a precise question about binary representation. Once the bearer, question, and other substantive data are fixed, which of the original observations can the admission bit recover?
+
+\subsection{Complete evaluation and actual semantic status}
+\label{status:locus-subsection}
+
+\begin{definition}[Complete evaluation locus]\label{status:locus}
+An evaluation locus fixes the act and candidate identity, target, requested
+operation and role, input objects, substantive parameters, original conditions,
+provenance, and relevant boundary, continuation, and failure conditions.
+For the evaluated loci $\mathcal E_D$, let $G_D$ contain those licensed for
+that specified use. Their admission indicator is
+\[
+ a_D:\mathcal E_D\to\{0,1\},\qquad
+ a_D(e)=1\ \Longleftrightarrow\ e\in G_D.
+\]
+A completed negative assessment requires evidence for the refusal. A computation still searching for a result has yet to supply such evidence.
+\end{definition}
+
+\begin{proposition}[Binary admission and a unique actual status]
+\label{status:gate}
+The admission distinction has the unique characteristic representation $a_D$.
+Its represented verdicts number at most two, and exactly two precisely when
+both licensed and unlicensed loci occur. At one fixed determinate locus,
+the canonical semantic status is unique; every consumer of that actual
+status preserves its observations, including partial domains.
+\end{proposition}
+\begin{proof}
+Membership in $G_D$ fixes the value $1$, and membership in its complement fixes $0$. Each value occurs exactly when its corresponding set is inhabited. At one determinate locus, standing carries an incident reference and failure carries evidence of absence. Theorem~\ref{canonical:unique} gives at most one status, and Corollary~\ref{canonical:consumers} gives agreement for every consumer of that status.
+\end{proof}
+
+At a completed locus the evidence supplies one actual status. Classical reasoning also gives existence without an effective decision procedure. Both polarities can occur across loci whose substantive content differs. A verdict on candidate admission, for example, leaves separate questions about role eligibility, compatible occupation, and realization.
+
+\subsection{Typed representations and their original observations}
+\label{status:comparison-subsection}
+
+For each independently specified base $b\in B$, let $V_b$ contain the raw status presentations and let $\epsilon_b:V_b\to\{0,1\}$ record their admission polarity. Write $S=\coprod_b V_b$. The base carries the original object, act, role, inputs, and scope. Its specification precedes the comparison. Moving discarded code fields or the desired observation profile into $b$ would change the proposed reduction. Equal polarities at different bases need not concern the same bearer or question.
+
+\begin{definition}[Original status observations]
+\label{status:contextual-equivalence}
+Fix the original licensed observation family $\mathcal C_b$, including
+admission, use, standing, commitment, reportability, and failure observations
+at issue. Totalize each partial observation $O_c:V_b\rightharpoonup Y_c$
+by its definedness symbol $\bot$. Put
+\[
+ \Phi_b(s)=(O_c^\bot(s))_{c\in\mathcal C_b},\qquad
+ s\approx_b t\ \Longleftrightarrow\
+ \forall c\in\mathcal C_b\;O_c^\bot(s)=O_c^\bot(t).
+\]
+\end{definition}
+
+\begin{theorem}[Canonical profile realization]\label{status:profile}
+There is a unique bijection over the profile map
+$V_b/{\approx_b}\cong\operatorname{im}(\Phi_b)$, sending $[s]$ to
+$\Phi_b(s)$. Every original observation is realized by its coordinate
+projection, with its original definedness.
+\end{theorem}
+\begin{proof}
+By definition, equivalence is equality of profiles. The displayed map is
+therefore well-defined, injective, and surjective onto the image. Its value
+on each class is forced, and projection recovers the original observation.
+\end{proof}
+
+\begin{theorem}[Exact binary factorization]\label{status:factorization}
+The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $s\approx_b t$ if and only if $\epsilon_b(s)=\epsilon_b(t)$;
+\item every original totalized observation is constant on polarity fibres;
+\item an injective map
+$H_b:\operatorname{im}(\epsilon_b)\to\operatorname{im}(\Phi_b)$ satisfies
+$\Phi_b=H_b\circ\epsilon_b$, with $\epsilon_b$ corestricted to its image.
+\end{enumerate}
+Under these conditions the contextual quotient is canonically
+$\operatorname{im}(\epsilon_b)$.
+\end{theorem}
+\begin{proof}
+Condition (i) gives (ii). Under (ii), collect the observations of any
+representative of a represented polarity to define $H_b$. Constancy makes
+this well-defined. The admission coordinate distinguishes different
+polarities, giving injectivity. Condition (iii) equates profiles exactly
+when polarities agree, yielding (i).
+\end{proof}
+
+For example, two refusals at the same base with different observable diagnostic codes violate (ii). If the original interface includes those codes, the bit alone loses information. The converse question is whether each observation at equal polarity has a common, independently fixed semantic ground.
+
+\subsection{Connecting faithful representations to semantic conservation}
+\label{status:primitive-subsection}
+
+Use the original many-sorted partial interface. Ordinary sorts retain acts,
+targets, roles, other inputs, and observed outputs. Reduce the status sort by
+\[
+ \pi_S(b,s)=(b,\epsilon_b(s)),\qquad
+ \bar S=\{(b,i):i\in\operatorname{im}(\epsilon_b)\},
+\]
+and use identity reduction on ordinary sorts. All reduction maps $\pi_A$
+are surjective onto their reduced sorts.
+
+\begin{definition}[Primitive descent]\label{status:primitive-condition}
+A primitive $f:A_1\times\cdots\times A_k\rightharpoonup A$ descends when
+equal reduced input tuples imply
+\begin{align}
+ f(\vec x)\downarrow&\ \Longleftrightarrow\ f(\vec y)\downarrow,
+ \label{status:domain-condition}\\
+ f(\vec x)\downarrow&\ \Longrightarrow\
+ \pi_A(f(\vec x))=\pi_A(f(\vec y)).
+ \label{status:output-condition}
+\end{align}
+The inventory must cover each primitive that can inspect status, including applicability, branching, standing, reuse, reporting, and failure tests.
+\end{definition}
+
+\begin{theorem}[Semantic discharge of primitive descent]
+\label{status:semantic-descent}
+For each original primitive, independently specify its bearer map
+$\beta_f$, complete-query map $\kappa_f$, and a determinate result-incidence
+relation $J_f$ on those bearers, queries, and complete outcomes in
+$\operatorname{Option}(\bar A)$. Suppose:
+\begin{enumerate}[label=(\roman*)]
+\item equal reduced input tuples identify the same $\beta_f$ and $\kappa_f$
+from the original identity and query data;
+\item every compared original application has a justified complete outcome:
+$\operatorname{map}(\pi_A,f(\vec x))$ is incident at
+$(\beta_f(\vec x),\kappa_f(\vec x))$.
+\end{enumerate}
+Then each such primitive satisfies both descent conditions.
+\end{theorem}
+\begin{proof}
+Consider two input tuples with the same reduction. By (i) they have a common bearer and query. By (ii) each original application warrants its own optional outcome there. Theorem~\ref{conserv:local} makes those outcomes equal. They are therefore both absent or both present, which gives \eqref{status:domain-condition}. In the present case their reduced output values also agree, giving \eqref{status:output-condition}.
+\end{proof}
+
+The original rules must establish the identification in (i) and the incidence in (ii) separately. Taking an erased label as extra identity data would change (i). Agreement of two printed answers, by itself, supplies neither warrant in (ii). In particular, an absent complete outcome means that every licensed base result is absent, as in Proposition~\ref{conserv:complete-outcome}. A timeout supplies no such evidence.
+
+Once those obligations are met, equality follows for every pair of presentations in scope. Theorem~\ref{conserv:profiles} applies the same reasoning directly to any family of original observations, including families without a finite generating language.
+
+\subsection{Exact uniqueness and the retained construction}
+\label{status:quotient-summary}
+
+The quotient in Theorem~\ref{status:profile} has a universal property. Given a map constant on each observation class, define its value on $[s]$ by its value on $s$. Constancy makes this well-defined, and every class has a representative, so the factorization is unique. Consequently any surjective classifier with exactly these fibres is uniquely isomorphic to the quotient over its classification map. This uniqueness concerns one fixed observation family. Different domains may have different substantive policies.
+
+For partial operations, the family must also observe where each application is defined and include the relevant typed contexts with their standing parameters. Replacing one argument at a time then preserves both the domain of a finite-arity operation and every observation of its result. Lemma~\ref{struct:congruence} and Theorem~\ref{struct:quotient-universal} in Appendix~\ref{struct:section} give the proof. The quotient may have many classes. It reduces to the represented admission polarities exactly under Theorem~\ref{status:factorization}.
+
+Appendix~\ref{status:technical} gives an implementation route. Checking descent for the primitives determines a unique reduced partial algebra and proves preservation under finite typed composition, including ordinary Boolean conditionals. To extend the conclusion to an existing interface one must establish coverage of its original observations, including any failure diagnostics it exposes.
+
+Appendix~\ref{struct:section} studies licensed applications, comparison paths, symmetry, and dependency support. Its symmetry result uses the specified full permutation action, and its support results use the original required dependencies. These additional hypotheses enter those consequences after the proof of kernel necessity.

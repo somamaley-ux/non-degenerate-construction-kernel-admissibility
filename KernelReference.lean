@@ -11,5 +11,10 @@ import KernelReference.ObjecthoodNecessity
 import KernelReference.ContextualComposition
 import KernelReference.ComparisonAndReindexing
 
+import KernelReference.AuthorizationDerivation
+import KernelReference.AuthorizationReduction
+import KernelReference.AuthorizationExample
+import KernelReference.AuthorizationWorked
+
 /-! Mathematical support for the v51 reference manuscript. See the local proof map
 for exact correspondence and hypotheses. -/

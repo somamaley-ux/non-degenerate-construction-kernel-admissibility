@@ -1,6 +1,6 @@
 # Downstream compatibility and theorem routing
 
-The v0.3.2 companion supports the v51.2 reference manuscript. Existing import paths and declaration signatures are retained. Use `import AASCKernelPaperClean` for the complete supported reference surface, `import KernelReference` for the reference mathematics, or a specific module for a smaller dependency.
+The v0.3.3 companion supports the v51.4 manuscript. Existing import paths and declaration signatures are retained. Use `import AASCKernelPaperClean` for the complete supported reference surface, `import KernelReference` for the reference mathematics, or a specific module for a smaller dependency.
 
 ## Current necessity route
 
@@ -19,11 +19,22 @@ In this interpretation, a role is instantiated by the work performed in actual r
 | `DerivedKernelRoles`, `targetAdequacy_forces_kernel_roles` | A represented role reconstruction for the supplied regime. | `ObjecthoodNecessity` constructs the regime from `J` and proves its standing/admission semantics. Combine it with the identity, retention, and exact-realization theorems for the current necessity chain. |
 | `Foundation.ObservationWork.CompleteFor` | Required-answer coverage only. | `NecessityRealization.Exact`, `exists_exact_reader_iff`, and the omission/surplus theorems express complete preservation and reflection of original observations. |
 | `KernelRoleOmission`, `no_self_faithful_counterexample` | Results about their explicit represented predicates and packages. | `NecessityRealization` gives universal fibre, defect, and erasure tests against independently specified work. A reconstructible field may disappear without deleting its function. A failed ordinary use is not deletion of a role. |
-| `no_faithful_lower_generator` | Exclusion of its explicitly packaged basis/generation/fidelity data. | `Authorization.finite_authorization_cut` derives the interpreted cut. `ObjecthoodNecessity.finite_authorization_cut_has_original_kernel` extracts its original witness and constructs its kernel realization. |
+| `no_faithful_lower_generator` | Exclusion for its packaged basis, generation and fidelity data. The earlier graph interface locates an authoritative ancestor once the endpoint has been warranted. | Appendix B derives endpoint validity from the premises and sound rules. Use the `KernelReference.AuthorizationDerivation` import for derivation soundness, the first supported target judgment, recovery of its context, and the no-entry corollary. |
 | `no_intermediate_status` | A classical admitted-equivalent/not-admitted-equivalent split. | Canonical status, semantic conservation, and exact observer descent state the stronger results with their original premises. The raw API need not have only two arbitrary profiles. |
 | Unary or pre-supplied tuple descent | Operation preservation under the declared congruence premises. | `ContextualComposition` derives finite heterogeneous tuple congruence from original one-hole tests and constructs the product-of-sort-quotients operation with its exact original domain. |
 | `constructional_report_preservation` | Consequence of an explicit report-support premise. | `Authorization.report_from_local_evidence` derives support from complete ancestor coverage, actual local checks, and sound local rules. `ComparisonAndReindexing` derives support preservation from original edge and role-data preservation. |
-| `main_fixed_domain_exhaustion` | The original represented assembly with a standing-preservation premise. | Follow the current theorem map for Theorem 7.1's necessity, universal realization, finite authorization, conservation, and representation components. |
+| `main_fixed_domain_exhaustion` | The original represented assembly with a standing-preservation premise. | [Theorem 5.1](KERNEL_PAPER_FORMALIZATION_STATUS.md) assembles necessity, functional minimality, conservation for independently warranted answers, historical non-substitution, and agreement under the same complete contract. Appendix B develops finite authorization separately. |
+
+## Authorization imports
+
+The new modules are included by the existing `KernelReference` umbrella.
+
+| Import below `KernelReference` | Use |
+| --- | --- |
+| `AuthorizationDerivation` | Grounded premises, locally sound rules and the first warranted target judgment in a particular finite derivation. |
+| `AuthorizationReduction` | The definite responses that a sound partial reader can recover on the realized code image. |
+| `AuthorizationExample` | Trial acquisition, relaying, replay and equality of reduced logs. |
+| `AuthorizationWorked` | The derivation for the linked trial and exclusion of a derivation for replay under the specified rules. |
 
 ## Application boundaries
 

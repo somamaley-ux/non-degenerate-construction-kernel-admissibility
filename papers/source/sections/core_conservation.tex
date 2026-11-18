@@ -1,0 +1,55 @@
+\section{Conservation and exclusion at a fixed question}\label{conserv:section}
+
+Exactness for one contract explains agreement once both realizations have been shown to recover it. How can we establish agreement when neither reader's faithfulness is given? Each proposed answer can be checked against the original conditions on its own.
+
+\begin{definition}[Governed result incidence]\label{conserv:result-incidence}
+Let $B$ be a type of bearers, $Q$ a type of complete queries, and $V_q$ the result type for $q$. The original domain supplies a relation $J(b,q,v)$ specifying when $v\in V_q$ is incident at $(b,q)$. Identify the bearer, including the relevant occurrence, and fix the query's role, scope, conditions, and parameters independently of the proposed answer. An answer $v$ has standing there when the original grounds warrant $J(b,q,v)$. The relation is determinate on the evaluated domain when
+\begin{equation}\label{conserv:determinate}
+ J(b,q,v)\wedge J(b,q,w)\quad\Longrightarrow\quad v=w.
+\end{equation}
+\end{definition}
+
+Determinacy is a substantive premise. In a derivation it can follow from the inference rules. In an experiment it depends on what the original conditions settle. A question about a set of possible outcomes may have a determinate answer even when a query selecting one member has several possible answers. An identification that builds the proposed answer into the question would change the assessment.
+
+\paragraph{Why the individual warrant matters.}
+The previous trial and the current trial each gave a reading of 12. One log relays the current reading. A second replays the previous reading and labels it as current. Both say the current trial reached 10. The first can support the answer through its acquisition of the current reading. The replay supplies evidence about the previous trial. Numerical agreement alone establishes nothing about that difference in warrant. Appendix~\ref{core:authorization-section} proves how valid premises and sound rules establish the final warrant in a finite certificate and locates where a target judgment enters that proof.
+
+\begin{theorem}[Same-bearer, same-query conservation]\label{conserv:local}
+Suppose $J$ is determinate. Two presentations retain the same independently identified bearer $b$ and complete query $q$. If their proposed answers $v,w\in V_q$ each have established incidence there, then $v=w$.
+\end{theorem}
+\begin{proof}
+The first warrant supplies $J(b,q,v)$, the second $J(b,q,w)$. When the presentations write the common query differently, transport the second result along their established query equality into $V_q$. Equation~\eqref{conserv:determinate} gives $v=w$.
+\end{proof}
+
+\begin{theorem}[All-query representation conservation]\label{conserv:profiles}
+Let $J$ be determinate at every query of an independently fixed family $Q$. Let $\beta(r)$ be the interpreted bearer of a presentation $r$ and let $F_r(q)\in V_q$ be its proposed answer. If $\beta(r)=\beta(r')$ and
+\[
+\begin{aligned}
+ &\forall q\in Q,\quad J(\beta(r),q,F_r(q)),\\
+ &\forall q\in Q,\quad J(\beta(r'),q,F_{r'}(q)),
+\end{aligned}
+\]
+then $F_r=F_{r'}$ in $\prod_{q\in Q}V_q$. The result applies pairwise in any class of presentations satisfying these hypotheses.
+\end{theorem}
+\begin{proof}
+At each $q$ the two warrants and the common-bearer identification give $F_r(q)=F_{r'}(q)$ by Theorem~\ref{conserv:local}. Function extensionality gives equality of the profiles. The argument applies also to an infinite family. For a claim on a smaller fragment, only the warrants on that fragment are needed.
+\end{proof}
+
+\begin{corollary}[Discordance excludes joint standing]\label{conserv:discordance}
+At a fixed determinate bearer and complete query, two distinct results cannot both have incidence. Once $v$ is established there, every $w\ne v$ lacks incidence as an answer there.
+\end{corollary}
+\begin{proof}
+If both held, Theorem~\ref{conserv:local} would give $v=w$.
+\end{proof}
+
+Disagreement alone leaves open which report failed. A warranted answer identifies what the other report gets wrong at the original question. A settled negative answer in turn needs its own evidence. When the query asks whether any base result exists, a negative answer must exclude every such result. A timeout leaves that question open (Proposition~\ref{conserv:complete-outcome}).
+
+\begin{theorem}[Governed representation conservation]\label{conserv:universal}
+For every independently specified determinate result incidence, actual admissible uses of the same bearer in the same complete query role give the same result whenever they supply standing-bearing answers. This holds for the complete original query family when both profiles supply such answers throughout it. A discordant answer lacks standing wherever an answer is established. The result holds for representations of arbitrary syntax or implementation.
+\end{theorem}
+\begin{proof}
+Each actual standing-bearing answer supplies an incidence at the original ground. Apply Theorem~\ref{conserv:local} there, Theorem~\ref{conserv:profiles} across the family, and Corollary~\ref{conserv:discordance} to a discordant result.
+\end{proof}
+
+\paragraph{Exclusion of an additional authority.}
+Suppose a proposed classification changes an established answer. If it changes the bearer or the complete question, it addresses a different assessment. If it keeps both fixed, its discordant answer fails the original incidence test. If it leaves every required answer fixed, it adds no distinction to their profile. This exhausts the ways a further classification can bear on an independently justified family of determinate questions. Whether the family contains every question constitutive of the original task remains answerable to the fifth-role challenge in Proposition~\ref{core:role-completeness}.

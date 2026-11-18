@@ -1,0 +1,106 @@
+\documentclass[xs,twoside,onecolumn,final]{xxllp}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{xlmodern}
+\usepackage{xxllp}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{LLPthm}
+\usepackage{mathrsfs}
+\AtBeginDocument{\DeclareFontShape{T1}{lmr}{m}{scit}{<->ssub*lmr/m/scsl}{}}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{seqsplit}
+\usepackage{ragged2e}
+
+\hypersetup{
+  hidelinks,
+  hypertexnames=false,
+  colorlinks=false,
+  linkcolor=black,
+  urlcolor=black,
+  citecolor=black,
+  pdfborder={0 0 0},
+  pdftitle={Non-Degenerate Construction and the Kernel of Admissibility: An Exhaustion Theorem for Standing, Reference, and Irreversibility},
+  pdfauthor={Amos Jay Maley},
+  pdfsubject={The four functional roles of determinate construction and the conservation of warranted answers},
+  pdfkeywords={kernel necessity; faithful representation; contextual factorization; admissibility; standing; exhaustion theorem; fixed-domain construction; proof trace; governed derivation; sameness; reference; irreversibility; proof identity; admissibility-relevant status quotient; anti-weakening; AMetric boundary; philosophical logic; proof theory; proof assistants; formal verification}
+}
+
+\setlength{\emergencystretch}{2.5em}
+\setlist[enumerate]{topsep=0.3em,itemsep=0.25em,leftmargin=2.2em}
+
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Constr}{\operatorname{Constr}}
+\newcommand{\law}{\mathrel{\simeq_{\mathrm{gov}}}}
+\newcommand{\Adm}{\mathrm{Adm}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\RefK}{\mathrm{Ref}}
+\newcommand{\Irr}{\mathrm{Irr}}
+\newcommand{\KD}{\mathcal{K}_{D}}
+\newcommand{\InvD}{\mathcal{I}_{D}}
+\newcommand{\ProfD}{\mathcal{P}_{D}}
+\newcommand{\RegD}{\mathfrak{R}_{D}}
+\newcommand{\ActsD}{\mathsf{Act}_{D}}
+\newcommand{\TargsD}{\mathsf{Tgt}_{D}}
+\newcommand{\TracesD}{\mathsf{Tr}_{D}}
+\newcommand{\StatusD}{\Sigma_{D}}
+\newcommand{\EvalD}{\operatorname{Eval}_{D}}
+\newcommand{\RedD}{\equiv_{D}}
+\newcommand{\ActEqD}{\equiv^{\mathrm{act}}_{D}}
+\newcommand{\code}[1]{\texttt{\seqsplit{#1}}}
+\newcommand{\doilink}[1]{DOI: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\begin{document}
+\raggedbottom
+\label{p}
+
+\begin{center}
+{\Large\bfseries Non-Degenerate Construction and the Kernel of Admissibility\par}
+\vspace{0.35em}
+{\large An Exhaustion Theorem for Standing, Reference, and Irreversibility\par}
+\vspace{1.1em}
+{\large Amos Jay Maley\par}
+\vspace{0.35em}
+{\normalsize Independent Researcher\\
+Ang Thong, Thailand\par}
+\vspace{0.6em}
+{\normalsize 18 November 2026\par}
+\vspace{0.35em}
+{\normalsize Archive DOI \href{https://doi.org/10.5281/zenodo.19324199}{\nolinkurl{10.5281/zenodo.19324199}}\par}
+\end{center}
+\vspace{0.7em}
+\Abstract{Two stones can touch even if no observer sees them and no record survives. What makes their contact on this occasion a determinate occurrence? This paper argues that any actual, non-degenerate determinate object or incidence requires four functions. Reference fixes the bearer and relata. Standing concerns their qualification for the specified relation or use. Admissibility requires its constitutive conditions to obtain together. Irreversibility fixes the occurrence at which they obtain. The argument tests what would be lost if each function were removed and what an independently proposed fifth function would have to contribute. For a representation of a specified task, an exact reader exists precisely when presentations with the same code agree on every required original observation. At an independently identified bearer and complete question with a single-valued result relation, two individually warranted answers must agree. An additional classification that leaves these answers fixed adds no distinction to the governed profile. A classification that changes an established answer must concern a different bearer or question, or its answer lacks warrant under the original conditions. The appendices develop finite authorization, quotients, descent, support and symmetry, and identify their formal counterparts in Lean.}
+\Keywords{admissibility; standing; reference; irreversibility; determinate objecthood; functional necessity; representation conservation; contextual equivalence; partial operations; bivalence; AMetric boundary; faithful representation}
+
+
+\input{sections/core_intro}
+\input{sections/core_foundation}
+\input{sections/core_reconstruction}
+\input{sections/core_conservation}
+\input{sections/core_exhaustion}
+\clearpage
+\appendix
+\input{sections/append_01_grounds}
+\input{sections/append_02_certificate}
+\input{sections/append_03_checking}
+\input{sections/append_04_status}
+\input{sections/append_05_interfaces}
+\input{sections/append_06_structure}
+\input{sections/append_07_lean}
+\input{references}
+\label{k}
+\end{document}

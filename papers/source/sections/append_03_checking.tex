@@ -1,0 +1,89 @@
+\section{Complete outcomes, canonical status, and a proof checker}
+\label{technical:checking}
+
+The conservation theorem applies once two conditions are established. A query has at most one result at its identified bearer, and each presentation warrants the result it supplies there. For an optional result, a report of absence has its own evidence requirement. A finite proof checker illustrates how to establish both conditions from the original rules.
+\subsection{Completed outcomes and computational absence}
+
+When a computation returns no value, the question is what its absence establishes. Let $J_0(b,q,v)$ be the incidence of a base result, with $v\in W_q$. Define a complete outcome relation on $\operatorname{Option}(W_q)$ by
+\begin{align*}
+ \widehat J(b,q,\operatorname{some}(v))&\quad\Longleftrightarrow\quad J_0(b,q,v),\\
+ \widehat J(b,q,\operatorname{none})&\quad\Longleftrightarrow\quad
+       \forall v\in W_q\;\neg J_0(b,q,v).
+\end{align*}
+Thus $\operatorname{none}$ makes a claim about every candidate result.
+
+\begin{proposition}[Determinacy of complete outcomes]
+\label{conserv:complete-outcome}
+If $J_0$ is determinate, then $\widehat J$ is determinate. Accordingly two standing-bearing complete outcomes at one bearer and query agree in definedness and, when present, in their base value.
+\end{proposition}
+\begin{proof}
+Two present outcomes agree by determinacy of $J_0$. Two absent outcomes are the same constructor. A present outcome and an absent outcome cannot both be incident: the latter denies the base incidence supplied by the former. These cases exhaust the optional result type. Apply Theorem~\ref{conserv:local} to $\widehat J$.
+\end{proof}
+
+A timeout or a pending check leaves the universal negative open. A single known base result refutes it. Classical logic distinguishes the existence of a base result from its absence without giving an algorithm to decide which holds. A verified partial-reference evaluator can compute the complete outcome on its established domain.
+
+A report explaining a rejection can itself have standing. If the original task asks why the trial failed, include the reason in the result type or give it a separate query. The warrant for the report concerns the explanation. The warrant for using the failed construction concerns its original assessment.
+
+\subsection{The actual canonical status}
+
+For a fixed locus $\ell=(b,q)$ of a determinate incidence $J$, let
+\[
+ \operatorname{Ref}_{\ell}=\{v\in V_q\mid J(b,q,v)\},
+ \qquad
+ \operatorname{Fail}_{\ell}\;:\!\Longleftrightarrow\;
+       \forall v\in V_q\;\neg J(b,q,v).
+\]
+A reference retains both its value and its incidence evidence. Define the canonical status type $\operatorname{St}_{\ell}$ by constructors $\operatorname{standing}(r)$ for $r\in\operatorname{Ref}_{\ell}$ and $\operatorname{failure}(h)$ for evidence $h$ of $\operatorname{Fail}_{\ell}$. Proposition proofs are identified proof-irrelevantly, as in the Lean formalization.
+
+Proof irrelevance applies to evidence of a fixed proposition. A task that distinguishes proof trees, derivation occurrences, or diagnostic records keeps them as bearer or result data. The general question of proof identity discussed in Section~\ref{sec:introduction} thus remains open.
+
+\begin{theorem}[Unique canonical status at a fixed locus]
+\label{canonical:unique}
+The canonical status type $\operatorname{St}_{\ell}$ is a subsingleton: any two of its inhabitants are equal.
+\end{theorem}
+\begin{proof}
+Two standing statuses have equal reference values by determinacy and equal incidence evidence by proof irrelevance. Two failure statuses have equal failure evidence by proof irrelevance. A standing status and a failure status cannot coexist because the former supplies an incidence denied by the latter. Thus every possible pair is equal.
+\end{proof}
+
+\begin{corollary}[Every canonical consumer preserves its result]
+\label{canonical:consumers}
+With additional arguments fixed, every total, partial, or dependent consumer of canonical status agrees on any two inputs at the same determinate locus.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{canonical:unique} gives $e:s=t$. For a total consumer $G:\operatorname{St}_{\ell}\to Y$, congruence gives $G(s)=G(t)$. Taking $Y=\operatorname{Option}(Z)$ also preserves partial definedness. For a dependent consumer $G:\prod_sY(s)$, equality elimination gives
+\[
+ \operatorname{transport}_{Y}(e,G(s))=G(t).
+\]
+The same argument applies to dependent optional results. A proposition-valued application domain is preserved along $e$, and proof irrelevance identifies its evidence when comparing a domain-indexed result. Finite tuples of canonical arguments agree componentwise.
+\end{proof}
+
+Theorem~\ref{canonical:unique} gives uniqueness whenever the status is inhabited. An actual reference supplies a standing inhabitant, and evidence of absence supplies a failure inhabitant. For a partial-reference presentation, evaluating its reference function supplies the corresponding status. Both polarities can occur across loci when the respective witnesses exist. A correct report of failure illustrates the distinction between loci. Its negative content concerns the assessed construction, while its own standing concerns its accuracy as a report.
+
+Every function on the canonical status type respects this equality. A function on a raw encoding type $E_{\ell}$ can also inspect fields that its decoder discards. For that function the conservation proof must reach its original result and establish incidence at the retained bearer and query.
+
+\subsection{A proof checker with independently established determinacy}
+\label{conserv:checker-example}
+
+Consider formulas built from a decidable alphabet of atoms and implication. A proof tree either cites an assumption at position $i$, written $h_i$, or applies implication elimination to two subtrees, written $\operatorname{mp}(d_1,d_2)$. The computational bearer is the pair $(\Gamma,d)$ of an ordered finite assumption list and a finite proof tree. The inference rules determine its possible results before any checker or encoding is chosen.
+\[
+ \frac{\Gamma[i]=A}{\Gamma\vdash h_i\Downarrow A},
+ \qquad
+ \frac{\Gamma\vdash d_1\Downarrow A\to B\qquad
+       \Gamma\vdash d_2\Downarrow A}
+      {\Gamma\vdash\operatorname{mp}(d_1,d_2)\Downarrow B}.
+\]
+The query asks which formula follows from that tree under those assumptions.
+
+\begin{proposition}[Determinate checking and complete outcome]
+\label{conserv:checker-determinacy}
+For each fixed tree and assumption list, the inference relation has at most one result. A structural checker returning $\operatorname{Option}(\mathrm{Formula})$ computes its complete outcome.
+\end{proposition}
+\begin{proof}
+Induct on $d$. A lookup at $h_i$ has at most one value. At $\operatorname{mp}(d_1,d_2)$, compare two proposed derivations. By induction their left subtrees yield the same implication, so $A\to B=A'\to B'$. Injectivity of the implication constructor gives $A=A'$ and $B=B'$. In particular the parent conclusions agree.
+
+The checker uses the same two cases. At a citation it returns the formula in position $i$ if that position exists. At an application it returns $B$ if its recursive calls yield $A\to B$ and $A$ respectively. It returns $\operatorname{none}$ in every other case. The recursive calls use proper subtrees, so the checker terminates. Induction gives both directions of correctness. A returned formula satisfies the premises of the corresponding inference rule. Conversely, those premises, together with the induction hypotheses on any subtrees, force the checker to return the derived formula. It follows that $\operatorname{none}$ certifies the absence of any derivable formula.
+\end{proof}
+
+For example, a prefix encoding and a parenthesized encoding could both present the same assumption list and tree. Applying the result requires a parsing proof for each encoding that identifies its $(\Gamma,d)$. Proposition~\ref{conserv:checker-determinacy} then warrants each complete outcome, and Theorem~\ref{conserv:local} gives their equality. A historical claim about the very same derivation occurrence also requires evidence preserving that occurrence. The checker uses the context and tree, so its correctness alone cannot distinguish two separate occurrences of an identical derivation.
+
+An implementation may check a serialization directly. To warrant a positive answer, it must establish the corresponding inference. To warrant $\operatorname{none}$, it must exclude every derivation. A sound but incomplete search may therefore leave the question open. A reader that accepts mismatched antecedents supplies an inscription with no inference warrant at that tree. Any diagnostic it produces must answer to the task's separately specified diagnostic query.

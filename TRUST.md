@@ -1,6 +1,6 @@
 # Trust and verification
 
-This policy applies to the v0.3.2 Lean companion and the v51.2 reference manuscript.
+This policy applies to the v0.3.3 Lean companion and the v51.4 reference manuscript.
 
 ## Proof policy
 
@@ -14,7 +14,7 @@ A structure's proof fields remain hypotheses of theorems using it. In particular
 
 The necessity interface takes original semantic subjects, complete uses, dependent witness types, an independently specified incidence relation, and an actual witness for positive nonvacuity. From those data it constructs qualification, its semantic assessment, the assessment regime, and the regime's proved relation to original qualification. The full correspondence to A1–A4 also uses the identity, original-retention, exact-realization, and defect theorems. A represented `DerivedKernelRoles` record alone is insufficient for that correspondence.
 
-The exact-realization theorem constructs a relational reader and proves its existence equivalent to the original-profile fibre criterion. Exactness is tested, not supplied as an objecthood assumption. The finite authorization bridge interprets warrant through the original incidence relation and extracts an actual witness at the selected cut; it does not assume a kernel conclusion in an authority label. Semantic conservation takes the separate original answer warrants and proves agreement.
+The exact-realization theorem constructs a relational reader and proves its existence equivalent to the original-profile fibre criterion. Exactness is tested, not supplied as an objecthood assumption. In Appendix B, independently justified premises and local soundness establish original incidence at each step of a finite derivation. The proof locates a first warranted target judgment in that derivation and reconstructs its context with the retained premises. The acquisition and relay example proves local soundness and checker completeness for the specified rules. Applying those rules to a physical instrument requires independent grounds for identifying the acquisition event. Semantic conservation takes the separate original answer warrants and proves agreement.
 
 The manuscript separately defends the constitutive passage from actual determinate incidence to the target commitments. Lean checks the semantic constructions and implications from the independently interpreted original data. The role reconstruction cannot establish its own conceptual premises, and a checked exact-realization theorem does not by itself supply the original interpretation of a physical or mathematical domain.
 
@@ -58,4 +58,4 @@ The semantic examples distinguish:
 - undirected comparison paths from directed execution;
 - local role-data preservation from derived preservation of complete support.
 
-The independently defined proof checker proves soundness and completeness from its own inference rules. Typed composition derives congruence from the original one-hole tests. Grounded support derives global standing from the local rules and complete dependencies. Each application must establish its stated original-domain premises.
+The Appendix B trial model additionally distinguishes the source evidence for a current acquisition from replay of an equal earlier reading. Its reduction theorem characterizes exactly which definite answers a sound partial reader can give on an erased code. The independently defined proof checker in Appendix C proves soundness and completeness from its own inference rules. Typed composition derives congruence from the original one-hole tests. Grounded support derives global standing from the local rules and complete dependencies. Each application must establish its stated original-domain premises.

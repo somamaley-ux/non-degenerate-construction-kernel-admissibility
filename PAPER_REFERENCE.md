@@ -1,25 +1,30 @@
-# Exact manuscript reference
+# Manuscript and edition history
 
-**Title:** Non-Degenerate Construction and the Kernel of Admissibility
-**Author:** Amos Jay Maley
-**Edition:** v51.2, 25 September 2026
-**Extent:** 71 pages; 60 numbered statements
-**Lean companion:** v0.3.2
+**Non-Degenerate Construction and the Kernel of Admissibility**  
+Amos Jay Maley · v51.4 · 18 November 2026  
+50 pages, 60 numbered items · Lean companion v0.3.3
 
-The current [reference PDF](papers/Non_Degenerate_Construction_Kernel_Admissibility_v51_2.pdf) has SHA-256 `0deb632c52c6dfcfc39f3a04a3ae66776bf1436755d101ffe6ba9f5e20bb93ef`.
+The main text develops the constitutive argument, reconstructs the four governance roles and proves the exact-realization, conservation and exclusion results. Theorem 5.1 assembles the conclusions. Appendices A–G contain the supporting semantic and mathematical developments and their relationship to Lean.
 
-The [v0.3.2 release](https://github.com/somamaley-ux/non-degenerate-construction-kernel-admissibility/releases/tag/v0.3.2) supplies `Non_Degenerate_Construction_Kernel_Admissibility_v51_2_Project.zip`: PDF, editable LaTeX, class/style assets, Lean source snapshot, proof map, independent review, and validation records. Release `SHA256SUMS.txt` records the exact archive identities. Dependency caches and generated Lean build outputs are excluded.
+- [Publication PDF](papers/Non_Degenerate_Construction_Kernel_Admissibility_v51_4.pdf), SHA-256 `11ca6cf6869a176147417982d44c2f99f048c689856b42efddb8eb3594fb08df`
+- [Editable manuscript and local LaTeX assets](papers/source/)
+- [Manuscript statements and formal correspondence](KERNEL_PAPER_FORMALIZATION_STATUS.md)
+- [Verification of the Lean companion](validation/RELEASE_VERIFICATION.md)
 
-Proposition 2.4 identifies the required work in independently specified actual incidence. Its contact example and loss tests distinguish that work from a separate observer, checker, or four-component implementation. Results 2.5–2.9 and the assembled Lean chain supply the mathematical development. The [proof map](KERNEL_PAPER_FORMALIZATION_STATUS.md) states the exact correspondence and interpretation boundary.
+The work DOI identifies the manuscript’s archival record. This repository identifies the exact v51.4 file by its SHA-256 digest. [Work DOI](https://doi.org/10.5281/zenodo.19324199)
 
-All 60 numbered statement environments, mathematical expressions, and 90 label numbers are retained from v51.1. The Lean proof sources and audit procedures are unchanged. Explanatory and proof prose makes incidence-level instantiation, joint satisfaction, conditional answer accountability, and proof dependencies explicit.
+## Reproduce the PDF
 
-The author details and work-record DOI are retained. That identifier does not assert that this exact edition has been deposited there.
+In the source directory, run the following command three times to resolve citations, cross-references and bookmarks.
 
-## Provenance
+```text
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error LLP_blinded_manuscript.tex
+```
 
-The [v51.1 edition](papers/Non_Degenerate_Construction_Kernel_Admissibility_v51_1.pdf) remains available with [v0.3.1](https://github.com/somamaley-ux/non-degenerate-construction-kernel-admissibility/releases/tag/v0.3.1), PDF SHA-256 `21ffd75f796e0ebf7e12d9bd08a6dc9dc92485f63daba9d363bd919993b715dd`.
+The resulting file is named `LLP_blinded_manuscript.pdf`. PDF metadata and platform-specific TeX details can affect the binary digest of a rebuild.
 
-Earlier v51 and v50 PDFs and immutable release assets remain available through their original releases. Existing source imports and signatures are retained. The five `Extensions/` modules and eleven `KernelReference/` modules preserve their documented scope and premises.
+## Previous editions
 
-Lean is pinned to 4.28.0 and mathlib to `8f9d9cff6bd728b17a24e163c9402775d9e6a365`; the full dependency manifest is versioned. [Current verification](validation/RELEASE_VERIFICATION.md) records the complete audit.
+The [v51.2 manuscript](papers/Non_Degenerate_Construction_Kernel_Admissibility_v51_2.pdf) and [v0.3.2 release](https://github.com/somamaley-ux/non-degenerate-construction-kernel-admissibility/releases/tag/v0.3.2) preserve the previous public edition, its editable project and its audit. Its 71-page PDF has SHA-256 `0deb632c52c6dfcfc39f3a04a3ae66776bf1436755d101ffe6ba9f5e20bb93ef`.
+
+The [v51.1 PDF](papers/Non_Degenerate_Construction_Kernel_Admissibility_v51_1.pdf) and [v0.3.1 release](https://github.com/somamaley-ux/non-degenerate-construction-kernel-admissibility/releases/tag/v0.3.1) remain available. Its PDF has SHA-256 `21ffd75f796e0ebf7e12d9bd08a6dc9dc92485f63daba9d363bd919993b715dd`. The [v51 PDF](papers/Non_Degenerate_Construction_Kernel_Admissibility_v51.pdf) and [v50 PDF](papers/Non_Degenerate_Construction_Kernel_Admissibility_v50.pdf) retain their original files.

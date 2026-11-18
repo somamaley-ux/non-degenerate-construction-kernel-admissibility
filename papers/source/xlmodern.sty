@@ -1,0 +1,167 @@
+%% `xlmodern.sty' -- AP
+%% from: `lmodern.sty' (2009/10/30, v.1.6, 2009)
+%% (a difference: \SetMathAlphabet{\mathtt}{bold}{OT1}{lmtt}{b}{n})
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% {PL} Dla skladu w jezyku polskiem uzyj w preambule:
+%% \usepackage{xlmodern}
+%% \usepackage[T1]{polski} ; \usepackage[QX]{polski}
+%% albo
+%% \usepackage{xlmodern}
+%% \usepackage[T1]{fontenc} ; \usepackage[QX]{polski}
+%% \usepackage{polski}
+%% DLa skladu w innym jezyku uzyj w preambule np.:
+%% \usepackage{xlmodern}
+%% \usepackage[T1]{fontenc} ;
+%% Zamiast opcji `T1' lub `QX' wolno te¿ u¿yæ `T5' i `LY1'
+%% UWAGA! dopuszczalne jest:
+%% \usepackage[T1]{fontenc}
+%% \usepackage{xlmodern}
+%%% ale nie wolno robiæ tak dla: `QX', `T5' i `LY1'.
+%%% Powód: nie ma QX/cmr/m/n itp. i bêdzie jakie podstawienie fontów,
+%%% co da b³¹d, gdy w³aæzymy: \usepackage[pausing]{tracefnt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Umieszczenie w preambule `\usepackage{xlmodern}' spowoduje uzycie fontow `lm' jako
+%% domyslnych w calym
+%% dokumencie. Dotyczy to rowniez fontow matematycznych: lmsy, lmbsy, lmmi i lmmib. Dwa
+%% ostatnie fonty sa identyczne z fontami `cmmi' i `cmmib'.
+%% Fonty `lmsy' i `lmbsy' tym roznia sie od fontow `cmsy' i `cmbsy', iz maja dodane
+%%%% polskie symbole "mniejszy-rowny" (MeX `\xleq', AMS `\leqslant') i
+%%%% "wiekszy-rowny" (MeX \xgeq', AMS \geqslant).
+%%%% Dla tych symboli pakiet `xlmodern'  ma dodane dwie komendy:
+%%%% \xleq (\xle, \leqslant) -- dla polskiego symbolu "mniejszy-rowny",
+%%%% \xgeq (\xge, \geqslant) -- dla polskiego symbolu "wiekszy-rowny".
+%% Komendy `\leq' (`\le') i `\geq' (\`ge') zachowuja standardowe znaczenie.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Various options have been added for additional math alphabets.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e} \ProvidesPackage{xlmodern}[2010/12/11 v.1.1 xLModern package (AP)]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\rmdefault}{lmr}
+\renewcommand{\familydefault}{\rmdefault}
+\fontfamily{\familydefault}
+
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\ttdefault}{lmtt}
+
+\DeclareOption{nomath}{\endinput}
+\DeclareOption{variablett}{%
+  \renewcommand{\ttdefault}{lmvtt}
+}
+\DeclareOption{lighttt}{%
+  \let\lmtt@use@light@as@normal\@empty
+}
+%%% Options
+\DeclareOption{mathb}{%
+    \DeclareMathAlphabet{\mathb}{OT1}{lmr}{b}{n}
+}
+\DeclareOption{mathsl}{%
+    \DeclareMathAlphabet{\mathsl}{OT1}{lmr}{m}{sl}
+    \SetMathAlphabet{\mathsl}{bold}{OT1}{lmr}{bx}{sl}
+}
+\DeclareOption{mathbsl}{%
+    \DeclareMathAlphabet{\mathbsl}{OT1}{lmr}{b}{sl}
+}
+\DeclareOption{mathsc}{%
+    \DeclareMathAlphabet{\mathsc}{OT1}{lmr}{m}{sc}
+}
+\DeclareOption{mathscsl}{%
+    \DeclareMathAlphabet{\mathscsl}{OT1}{lmr}{m}{scsl}
+}
+\DeclareOption{mathsfsl}{%
+    \DeclareMathAlphabet{\mathsfsl}{OT1}{lmss}{m}{sl}
+    \SetMathAlphabet{\mathsfsl}{bold}{OT1}{lmss}{bx}{sl}
+}
+%% dc
+\DeclareOption{mathdc}{%
+    \DeclareMathAlphabet{\mathdc}{OT1}{lmss}{sbc}{n}
+}
+\DeclareOption{mathdcsl}{%
+    \DeclareMathAlphabet{\mathdcsl}{OT1}{lmss}{sbc}{sl}
+}
+%% tt
+\DeclareOption{mathttsl}{%
+    \DeclareMathAlphabet{\mathttsl}{OT1}{lmtt}{m}{sl}
+    \SetMathAlphabet{\mathttsl}{bold}{OT1}{lmtt}{b}{sl}
+}
+\DeclareOption{mathttsc}{%
+    \DeclareMathAlphabet{\mathttsc}{OT1}{lmtt}{m}{sc}
+}
+\DeclareOption{mathttscsl}{%
+    \DeclareMathAlphabet{\mathttscsl}{OT1}{lmtt}{m}{scsl}
+}
+\DeclareOption{mathttl}{%
+    \DeclareMathAlphabet{\mathttl}{OT1}{lmtt}{l}{n}
+}
+\DeclareOption{mathttlsl}{%
+    \DeclareMathAlphabet{\mathttlsl}{OT1}{lmtt}{l}{sl}
+}
+\DeclareOption{mathttlc}{%
+    \DeclareMathAlphabet{\mathttlc}{OT1}{lmtt}{lc}{n}
+}
+\DeclareOption{mathttlcsl}{%
+    \DeclareMathAlphabet{\mathttlcsl}{OT1}{lmtt}{lc}{sl}
+}
+\DeclareOption{mathvtt}{%
+    \DeclareMathAlphabet{\mathvtt}{OT1}{lmvtt}{m}{n}
+    \SetMathAlphabet{\mathvtt}{bold}{OT1}{lmvtt}{b}{n}
+}
+\DeclareOption{mathvttsl}{%
+    \DeclareMathAlphabet{\mathvttsl}{OT1}{lmvtt}{m}{sl}
+    \SetMathAlphabet{\mathvttsl}{bold}{OT1}{lmvtt}{b}{sl}
+}
+\DeclareOption{mathvttl}{%
+    \DeclareMathAlphabet{\mathvttl}{OT1}{lmvtt}{l}{n}
+}
+\DeclareOption{mathvttlsl}{%
+    \DeclareMathAlphabet{\mathvttlsl}{OT1}{lmvtt}{l}{sl}
+}
+%% ssq
+\DeclareOption{mathssq}{%
+    \DeclareMathAlphabet{\mathssq}{OT1}{lmssq}{m}{n}
+    \SetMathAlphabet{\mathssq}{bold}{OT1}{lmssq}{bx}{n}
+}
+\DeclareOption{mathssqsl}{%
+    \DeclareMathAlphabet{\mathssqsl}{OT1}{lmssq}{m}{sl}
+    \SetMathAlphabet{\mathssqsl}{bold}{OT1}{lmssq}{bx}{sl}
+}
+\ProcessOptions\relax
+
+%%%%%%%%%%%%%%%%%%%%
+
+\SetSymbolFont{operators}   {normal}{OT1}{lmr}{m}{n}
+\SetSymbolFont{operators}   {bold}  {OT1}{lmr}{bx}{n}
+\SetSymbolFont{letters}     {normal}{OML}{lmm}{m}{it}
+\SetSymbolFont{letters}     {bold}  {OML}{lmm}{b}{it}
+\SetSymbolFont{symbols}     {normal}{OMS}{lmsy}{m}{n}
+\SetSymbolFont{symbols}     {bold}  {OMS}{lmsy}{b}{n}
+\SetSymbolFont{largesymbols}{normal}{OMX}{lmex}{m}{n}
+\SetSymbolFont{largesymbols}{bold}  {OMX}{lmex}{m}{n}
+
+\DeclareSymbolFontAlphabet{\mathrm}{operators}
+
+\SetMathAlphabet{\mathbf}{normal}{OT1}{lmr}{bx}{n}
+\SetMathAlphabet{\mathbf}{bold}  {OT1}{lmr}{bx}{n}
+\SetMathAlphabet{\mathit}{normal}{OT1}{lmr}{m}{it}
+\SetMathAlphabet{\mathit}{bold}  {OT1}{lmr}{bx}{it}
+\SetMathAlphabet{\mathsf}{normal}{OT1}{lmss}{m}{n}
+\SetMathAlphabet{\mathsf}{bold}  {OT1}{lmss}{bx}{n}
+\SetMathAlphabet{\mathtt}{normal}{OT1}{lmtt}{m}{n}
+\SetMathAlphabet{\mathtt}{bold}  {OT1}{lmtt}{b}{n}
+%%%%%%%%%%%%%%%%%%%%%%
+% Additional symbols %
+%%%%%%%%%%%%%%%%%%%%%%
+%% from lmodern.sty
+\def\mathsterling{\mathit{\mathchar"70BF}}
+%% new
+\DeclareMathSymbol{\xleq}{3}{symbols}{172}
+\let\xle=\xleq
+\let\leqslant=\xleq
+\DeclareMathSymbol{\xgeq}{3}{symbols}{173}
+\let\xge=\xgeq
+\let\geqslant=\xgeq
+
+\newcommand\bseries{\fontseries{b}\selectfont}
+
+\endinput
+%%
+%% End of file `xlmodern.sty'.

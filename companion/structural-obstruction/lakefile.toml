@@ -1,0 +1,6 @@
+name = "StructuralObstruction"
+defaultTargets = ["ObstructionChecks"]
+
+[[lean_lib]]
+name = "ObstructionChecks"
+roots = ["FixedSource", "RoleTrial", "ReportTest", "ObstructionChecks"]
